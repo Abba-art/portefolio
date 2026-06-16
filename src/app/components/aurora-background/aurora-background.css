@@ -1,0 +1,10 @@
+.meteor-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none; /* Laisse passer la souris pour cliquer sur tes boutons */
+  opacity: 0.8; /* Ajuste l'opacité générale si besoin */
+}

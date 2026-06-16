@@ -1,59 +1,88 @@
-# N
+# 🚀 Digital Portfolio - Djibrila Ibrahim (Abba)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.1.
+Welcome to the repository of my interactive portfolio. This project is a **Single Page Application (SPA)** built with Angular, designed to showcase my skills as a **Full-Stack Web Developer** through an immersive, minimalist user experience.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🛠️ Tech Stack
 
+* **Framework:** [Angular (Standalone Components)](https://angular.dev/)
+* **Language:** TypeScript
+* **Styling:** CSS3 / Native Animations (Custom keyframes)
+* **Performance:** GPU Acceleration (`translateZ(0)`, `will-change`), RequestAnimationFrame.
+* **Deployment:** [Vercel / Netlify / Firebase - *To be completed*]
+
+---
+
+## 💡 Technical Highlights
+
+This portfolio is not just a static page; it integrates advanced DOM manipulation mechanics:
+
+* **Pin-to-Scroll Logic:** Implementation of a continuous zoom effect on the "CERTIFICATIONS" text using mathematical calculations (`LERP`) and precise scroll-state management to temporarily pin the section.
+* **GPU Performance:** Intensive use of hardware acceleration to prevent "stuttering" during heavy animations.
+* **Responsive "Brutalist" Architecture:** Adaptive design handling complex display constraints (overflow, scrollbars) on mobile using `contain: paint layout` and `overscroll-behavior`.
+* **Dynamic Scroll-Spy:** An intelligent navbar that detects the active section and smartly hides/shows itself during the zoom effect to maintain immersion.
+* **Reusable Components:** Architecture based on isolated Angular components (Navbar, Projects, Certifications) ensuring maintainability and scalability.
+
+---
+
+## 🚀 Installation & Launch
+
+Prerequisites: `Node.js` and `@angular/cli` installed.
+
+1. **Clone the repository:**
+```bash
+git clone [YOUR_REPO_URL]
+cd [FOLDER_NAME]
+
+```
+
+
+2. **Install dependencies:**
+```bash
+npm install
+
+```
+
+
+3. **Start the development server:**
 ```bash
 ng serve
+
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
+4. **Access the application:**
+Open [http://localhost:4200](https://www.google.com/search?q=http://localhost:4200) in your browser.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
+## 📁 Project Structure
+
+```text
+src/app/
+├── components/
+│   ├── navbar/         # Navigation with Scroll Spy & Glassmorphism
+│   ├── certifications/ # Zoom mechanics + Interactive List
+│   ├── projects/       # 3D Parallax project grid
+│   └── ui/             # Reusable components (Button, Logo, etc.)
+├── assets/             # Static assets
+└── styles/             # Global variables and CSS mixins
+
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## 👨‍💻 Contact & Socials
 
-## Building
+* **Name:** Djibrila Ibrahim (Abba)
+* **Role:** Full-Stack Web Developer
+* **Location:** Douala, Cameroon
+* **LinkedIn:** [Your LinkedIn Link]
+* **GitHub:** [Your GitHub Link]
 
-To build the project run:
+---
 
-```bash
-ng build
-```
+## 📜 License
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+*This project is a personal creation. Any reproduction, even partial, is subject to authorization.*

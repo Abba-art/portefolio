@@ -1,0 +1,175 @@
+/* --- STRUCTURE PRINCIPALE --- */
+.about-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 100px 5rem;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative; /* Crucial pour contenir l'arrière-plan */
+  overflow: hidden;
+}
+
+/* L'arrière-plan avec les sticks */
+.background-sticks-wrapper {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  opacity: 0.6; /* On l'atténue un peu pour ne pas gêner la lecture */
+  pointer-events: none;
+}
+
+.about-content-wrapper {
+  display: flex;
+  gap: 6rem;
+  width: 100%;
+  max-width: 1200px;
+  align-items: center;
+  z-index: 10;
+}
+
+/* --- ANIMATIONS CROISÉES (Gauche & Droite) --- */
+.animate-left, .animate-right {
+  opacity: 0;
+  transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform, opacity;
+}
+
+/* On ajoute une très légère rotation 3D pour l'entrée, effet premium garanti */
+.animate-left { transform: translateX(-80px) rotateY(-10deg); }
+.animate-right { transform: translateX(80px) rotateY(10deg); }
+
+.is-visible .animate-left { opacity: 1; transform: translateX(0) rotateY(0); }
+.is-visible .animate-right { opacity: 1; transform: translateX(0) rotateY(0); }
+
+/* Animation en cascade des enfants à l'intérieur de la Glass Card */
+.animate-right .text-content-inner > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.is-visible .animate-right .text-content-inner > * { opacity: 1; transform: translateY(0); }
+
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.4s; }
+.delay-4 { transition-delay: 0.6s; }
+
+/* --- BLOC GAUCHE : IMAGE & BADGE --- */
+.about-image-col { flex: 1; position: relative; display: flex; justify-content: center; perspective: 1000px; }
+
+.image-wrapper {
+  position: relative; border-radius: 20px; display: inline-block;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.grayscale-img {
+  width: 100%; max-width: 450px; border-radius: 20px;
+  filter: grayscale(100%) contrast(1.1);
+  transition: filter 0.6s ease, transform 0.6s ease;
+}
+
+.image-wrapper:hover .grayscale-img {
+  filter: grayscale(0%) contrast(1);
+  transform: scale(1.02);
+}
+
+/* Badge Flottant Premium */
+.experience-badge {
+  position: absolute; bottom: -30px; left: -40px;
+  background-color: var(--bg-color);
+  padding: 1.5rem 2.5rem; border-radius: 12px;
+  display: flex; align-items: center; gap: 1.2rem;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  border-left: 4px solid var(--accent-color);
+  border-top: 1px solid rgba(255,255,255,0.05); /* Effet liseré de lumière */
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hover-float:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 25px 45px rgba(255, 94, 0, 0.2);
+}
+
+.badge-content { display: flex; align-items: center; gap: 15px; }
+.badge-content .years { font-size: 3.5rem; font-weight: 800; color: var(--accent-color); line-height: 1; }
+.badge-content .text { font-size: 0.95rem; color: var(--text-color); font-weight: 600; line-height: 1.4; opacity: 0.8;}
+
+.badge-decor {
+  position: absolute; top: -15px; left: 20px; width: 40px; height: 10px;
+  background-image: linear-gradient(90deg, var(--accent-color) 50%, transparent 50%);
+  background-size: 10px 100%; opacity: 0.6;
+}
+
+/* --- BLOC DROIT : LE GLASSMORPHISM --- */
+.about-text-col { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+/* Le grain de sel "Pro" : on met une carte translucide derrière le texte pour isoler des sticks animés */
+.glass-card {
+  background: var(--glass-bg); /* Utilise la variable globale ! */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 3rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.section-title { font-size: 2.8rem; color: var(--text-color); margin-bottom: 1.5rem; line-height: 1.2; font-weight: 800;}
+.about-description { font-size: 1.05rem; color: var(--text-color); opacity: 0.7; line-height: 1.8; margin-bottom: 2.5rem; }
+
+/* --- BARRES DE PROGRESSION --- */
+.skills-container { display: flex; flex-direction: column; gap: 1.8rem; margin-bottom: 3.5rem; }
+
+.skill-info { display: flex; justify-content: space-between; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.95rem; }
+.skill-name { color: var(--text-color); transition: color 0.3s ease;}
+.skill-percent { color: var(--accent-color); font-weight: 700; }
+
+.progress-bar {
+  width: 100%; height: 8px; background-color: rgba(128, 128, 128, 0.15);
+  border-radius: 10px; overflow: hidden; position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-color), var(--neon-pink));
+  border-radius: 10px; width: 0;
+  transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s;
+  position: relative;
+}
+
+.is-visible .progress-fill { width: var(--target-width); }
+
+/* Animation Néon Infinie */
+.progress-fill::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmerSkill 2s infinite;
+}
+
+@keyframes shimmerSkill { 100% { left: 150%; } }
+
+/* Effets Hover interactifs */
+.skill-hover { cursor: default; }
+.skill-hover:hover .skill-name { color: var(--accent-color); transform: translateX(5px); }
+.skill-hover:hover .progress-fill { box-shadow: 0 0 15px var(--accent-color); filter: brightness(1.2); }
+
+/* --- BOUTONS --- */
+.buttons { display: flex; gap: 1.5rem; }
+
+/* --- RESPONSIVE DESIGN --- */
+@media screen and (max-width: 968px) {
+  .about-container { padding: 100px 2rem; }
+  .about-content-wrapper { flex-direction: column; gap: 5rem; }
+  .animate-left { transform: translateY(40px) rotateY(0); }
+  .animate-right { transform: translateY(40px) rotateY(0); }
+  .glass-card { padding: 2rem; }
+  .experience-badge { left: 50%; transform: translateX(-50%); bottom: -40px; width: 85%; justify-content: center; }
+  .about-text-col { text-align: center; }
+  .buttons { justify-content: center; }
+  .section-title { font-size: 2.2rem; }
+}

@@ -1,0 +1,35 @@
+.stick-repeat {
+  position: absolute;
+  top: 0;
+  left: -5%;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  z-index: 0;
+  opacity: 0.15;
+  transform: skewX(-15deg);
+  pointer-events: none; /* Empêche les clics accidentels */
+}
+
+.stick {
+  width: 4px;
+  height: 100%;
+  border-radius: 50px;
+  animation: pulseHeight 3s ease-in-out infinite alternate;
+}
+
+.stick:nth-child(odd) {
+  background: linear-gradient(to bottom, transparent, var(--accent-color), transparent);
+  animation-delay: 0.5s;
+}
+
+.stick:nth-child(even) {
+  background: linear-gradient(to bottom, transparent, var(--secondary-color), transparent);
+  animation-delay: 1s;
+}
+
+@keyframes pulseHeight {
+  0% { transform: scaleY(0.8); opacity: 0.5; }
+  100% { transform: scaleY(1.2); opacity: 1; }
+}

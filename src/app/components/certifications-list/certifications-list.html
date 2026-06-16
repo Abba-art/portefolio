@@ -1,0 +1,67 @@
+<section id="certs-list" class="certs-wrapper" [class.is-visible]="isVisible">
+
+  <div class="certs-container">
+
+    <header class="certs-header animate-title">
+      <h2 class="section-title"><span class="accent-slash">/</span> VERIFIED_CREDENTIALS</h2>
+      <p class="section-subtitle">Cryptographically verified achievements and technical validations.</p>
+    </header>
+
+    <div class="certs-grid">
+      <article class="cert-card"
+               *ngFor="let cert of certifications; let i = index"
+               [style.animation-delay]="(i * 0.15) + 's'"
+               (click)="openDetails(cert)">
+
+        <div class="cert-glow"></div>
+
+        <div class="cert-top-bar">
+          <span class="cert-id">[{{ cert.id }}]</span>
+          <span class="cert-status">VALIDATED</span>
+        </div>
+
+        <div class="cert-content">
+          <h3 class="cert-title">{{ cert.title }}</h3>
+          <span class="cert-issuer">Authority: {{ cert.issuer }}</span>
+        </div>
+
+        <div class="cert-footer">
+          <div class="barcode"></div>
+          <span class="view-details">DETAILS <span class="arrow">→</span></span>
+        </div>
+
+      </article>
+    </div>
+
+  </div>
+
+  <div class="drawer-overlay" [class.active]="selectedCert" (click)="closeDetails()">
+    <div class="drawer-panel" [class.active]="selectedCert" (click)="$event.stopPropagation()">
+
+      <header class="drawer-header" *ngIf="selectedCert">
+        <div class="drawer-meta">
+          <span class="drawer-id">{{ selectedCert.id }}</span>
+          <span class="drawer-issuer">{{ selectedCert.issuer }}</span>
+        </div>
+        <h2>{{ selectedCert.title }}</h2>
+        <button class="close-btn" (click)="closeDetails()" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="drawer-body" *ngIf="selectedCert">
+        <h4>// SKILLS_VALIDATED_</h4>
+        <ul class="skills-list">
+          <li *ngFor="let spec of selectedCert.specifications">
+            <span class="list-bullet">></span> {{ spec }}
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+</section>

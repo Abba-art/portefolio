@@ -1,0 +1,78 @@
+/* Sécurité globale pour tuer l'overflow X (à mettre ici ou dans ton style.css global) */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+.intro-scroll-container {
+  height: 300vh; /* Garde la page figée */
+  background-color: var(--bg-color);
+  position: relative;
+  z-index: 20;
+  overscroll-behavior: none; /* Empêche l'effet de rebond sur mobile */
+}
+
+.sticky-viewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color);
+  z-index: 1;
+  contain: paint layout; /* C'EST LA CLÉ ANTI-OVERFLOW ! L'élément zoomé ne cassera pas le layout */
+}
+
+.transition-overlay {
+  position: absolute; /* Modifié de fixed à absolute pour rester dans le conteneur */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent-color);
+  opacity: 0;
+  z-index: 50;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.zoom-wrapper {
+  position: absolute; /* Sort l'élément du flux pour un zoom centré parfait */
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+
+.zoom-svg {
+  width: 90vw;
+  max-width: 1000px;
+  overflow: visible;
+}
+
+.svg-text text {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 100px;
+  font-weight: 900;
+  fill: var(--text-color);
+}
+
+.svg-text .orange-letter {
+  fill: var(--accent-color);
+}
+
+/* Ajustement pour que le I soit plus gros de base sur téléphone */
+@media screen and (max-width: 768px) {
+  .zoom-svg {
+    width: 100vw;
+  }
+  .svg-text text {
+    font-size: 130px;
+  }
+}

@@ -1,0 +1,70 @@
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.abstract-logo {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--accent-color);
+  /* border-radius: 8px 8px 20px 8px; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* L'animation continue de base (rotation lente) */
+  animation: continuousSpin 10s linear infinite;
+  transition: all 0.3s ease;
+}
+
+/* Au survol : la rotation s'accélère et on ajoute un effet néon */
+.logo-container:hover .abstract-logo {
+  animation: continuousSpin 2s linear infinite;
+  box-shadow: 0 0 12px var(--accent-color), inset 0 0 5px var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.abstract-logo .dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-color);
+  border-radius: 50%;
+  /* L'animation continue du point central (respiration) */
+  animation: dotPulse 2s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+/* Au survol : le point prend la couleur orange/accent */
+.logo-container:hover .dot {
+  background-color: var(--accent-color);
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+  letter-spacing: -1px;
+  transition: color 0.3s ease;
+}
+
+.logo-container:hover .logo-text {
+  color: var(--accent-color);
+}
+
+@keyframes continuousSpin {
+  0% { transform: rotate(45deg); }
+  100% { transform: rotate(405deg); }
+}
+
+/* Effet de respiration/pulsation sur le point central */
+@keyframes dotPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 transparent;
+  }
+  50% {
+    transform: scale(1.4);
+    box-shadow: 0 0 8px var(--text-color);
+  }
+}

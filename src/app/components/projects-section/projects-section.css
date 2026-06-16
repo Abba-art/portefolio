@@ -1,0 +1,224 @@
+/* --- SCROLL MECHANICS --- */
+.scroll-wrapper {
+  height: 600vh;
+  position: relative;
+  background-color: transparent;
+}
+
+.sticky-container {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* --- FOND AURORE & TITRE --- */
+.background-aurora {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.8;
+}
+
+.background-title {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 8vw;
+  font-weight: 900;
+  color: var(--text-color);
+  opacity: 0.07;
+  z-index: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cards-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* --- CARTES BRUTALISTES & TRANSPARENTES --- */
+.project-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50vw;
+  min-width: 650px;
+  height: 55vh;
+  min-height: 450px;
+
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border: 1px solid var(--text-color);
+  border-radius: 0;
+  box-shadow: none;
+
+  pointer-events: auto;
+  will-change: transform, opacity;
+  overflow: hidden;
+  transition: border-color 0.4s ease;
+}
+
+.project-card:hover {
+  border-color: var(--accent-color);
+}
+
+/* --- EFFET SHIMMER (BALAYAGE) --- */
+.card-shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: skewX(-25deg);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.project-card:hover .card-shimmer {
+  animation: sweep 0.8s ease-in-out forwards;
+}
+
+@keyframes sweep {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* --- GRILLE INTERNE --- */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3rem;
+  border-right: 1px solid var(--text-color);
+  will-change: transform, opacity;
+}
+.tech-logo.colored {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.info-header { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.project-index {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent-color);
+}
+
+.project-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+.project-desc {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+/* --- BADGES ET LOGOS --- */
+.meta-row { display: flex; align-items: center; justify-content: space-between; }
+
+.role-badge {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--text-color);
+  color: var(--text-color);
+}
+
+.tech-stack {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.tech-logo {
+  width: 30px;
+  height: 30px;
+  /* Utilisation du filtre pour harmoniser selon le thème */
+  filter: grayscale(100%) brightness(0) invert(var(--theme-invert, 0));
+  transition: all 0.4s ease;
+}
+
+.project-card:hover .tech-logo {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.1);
+}
+
+/* --- VISUEL --- */
+.project-visual {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.placeholder-pattern {
+  background-image: repeating-linear-gradient(
+    -45deg, transparent, transparent 10px, var(--text-color) 10px, var(--text-color) 11px
+  );
+  opacity: 0.05;
+  transition: opacity 0.4s ease;
+}
+
+.project-card:hover .placeholder-pattern {
+  opacity: 0.15;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media screen and (max-width: 1024px) {
+  .project-card {
+    width: 90vw;
+    min-width: 0;
+    height: 65vh;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .project-info {
+    padding: 1.5rem;
+    border-right: none;
+    border-bottom: 1px solid var(--text-color);
+  }
+
+  .project-title { font-size: 2rem; }
+  .project-desc { font-size: 0.85rem; margin: 1rem 0; }
+  .tech-stack { margin-top: 1rem; }
+}
