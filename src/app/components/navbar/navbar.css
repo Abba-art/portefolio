@@ -1,69 +1,169 @@
 /* --- BASE NAVBAR --- */
 .navbar {
-  position: fixed; top: 0; left: 0; width: 100%; height: 80px;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 0 5rem; z-index: 1000; background-color: transparent;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5rem;
+  z-index: 1000;
+  background-color: transparent;
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s ease, height 0.3s ease;
 }
 
 .navbar.scrolled {
-  background-color: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05); height: 70px;
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  height: 70px;
 }
 
 .navbar.hidden {
   transform: translateY(-100%);
-  pointer-events: none; /* Empêche de cliquer sur les liens invisibles */
+  pointer-events: none; /* Empêche les clics involontaires quand masquée */
 }
 
-.nav-content { display: flex; align-items: center; gap: 3rem; }
-.nav-links { display: flex; list-style: none; gap: 2.5rem; }
+/* --- NAVIGATION DESKTOP --- */
+.nav-content {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+}
 
 .nav-links li {
-  font-size: 1rem; font-weight: 500; color: var(--text-color);
-  opacity: 0.7; cursor: pointer; transition: all 0.3s ease; position: relative;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-color);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
 }
 
-.nav-links li:hover, .nav-links li.active { opacity: 1; color: var(--accent-color); }
+.nav-links li:hover,
+.nav-links li.active {
+  opacity: 1;
+  color: var(--accent-color);
+}
 
+/* Point actif sous le lien */
 .nav-links li.active::after {
-  content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
-  width: 6px; height: 6px; background-color: var(--accent-color); border-radius: 50%;
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
 }
 
-/* --- MENU HAMBURGER --- */
+/* --- MENU MOBILE CRÉATIF --- */
 .mobile-toggle {
-  display: none; flex-direction: column; justify-content: space-between;
-  width: 30px; height: 21px; background: transparent; border: none; cursor: pointer; z-index: 1001;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end; /* Asymétrie visuelle */
+  gap: 6px;
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1001;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 0.3s ease;
+  padding: 0 10px;
 }
 
-.mobile-toggle span { width: 100%; height: 3px; background-color: var(--text-color); border-radius: 5px; transition: all 0.3s ease; }
+.mobile-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-toggle span {
+  height: 2px;
+  background-color: var(--text-color);
+  border-radius: 4px;
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55), width 0.3s ease;
+}
+
+/* Ligne du haut pleine */
+.mobile-toggle span:nth-child(1) {
+  width: 100%;
+}
+
+/* Ligne du bas plus courte pour l'esthétique, pleine au survol */
+.mobile-toggle span:nth-child(2) {
+  width: 60%;
+}
+
+.mobile-toggle:hover span:nth-child(2) {
+  width: 100%;
+}
 
 /* --- RESPONSIVE DESIGN --- */
 @media screen and (max-width: 968px) {
-  .navbar { padding: 0 2rem; }
-  .mobile-toggle { display: flex; }
+  .navbar {
+    padding: 0 2rem;
+  }
 
-  .mobile-toggle.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); background-color: var(--accent-color); }
-  .mobile-toggle.active span:nth-child(2) { opacity: 0; }
-  .mobile-toggle.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); background-color: var(--accent-color); }
+  .mobile-toggle {
+    display: flex;
+  }
 
-  /* FIX OVERFLOW MOBILE MENU */
-  .nav-content {
-    position: fixed; /* Fixed garantit que le menu reste verrouillé à l'écran */
-    top: 0; right: -100%;
+  /* Animation du bouton mobile en croix (X) */
+  .mobile-toggle.active span:nth-child(1) {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .mobile-toggle.active span:nth-child(2) {
     width: 100%;
-    height: 100dvh; /* Utilise dvh pour éviter la barre d'adresse Safari/Chrome */
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  /* Affichage du menu en plein écran */
+  .nav-content {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100dvh; /* dvh = dynamique viewport height (mieux pour mobile) */
     background-color: var(--bg-color);
-    flex-direction: column; justify-content: flex-start; /* Ne centre plus, part du haut */
-    align-items: center; gap: 2rem;
-    padding-top: 120px; /* Laisse l'espace pour la croix */
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 2rem;
+    padding-top: 120px;
     padding-bottom: 2rem;
-    overflow-y: auto; /* PERMET DE SCROLLER LE MENU S'IL EST TROP LONG ! */
+    overflow-y: auto;
     transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
   }
 
-  .nav-content.open { right: 0; }
-  .nav-links { flex-direction: column; align-items: center; gap: 2.5rem; }
-  .nav-links li { font-size: 1.5rem; }
+  .nav-content.open {
+    right: 0;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .nav-links li {
+    font-size: 1.5rem;
+  }
 }

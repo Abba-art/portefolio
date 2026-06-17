@@ -55,11 +55,10 @@ export class ContactComponent implements OnDestroy {
     const emailTo = 'iabba1374@gmail.com';
     const subject = encodeURIComponent(`Nouvelle connexion de ${this.formData.name} depuis le Portfolio`);
     const body = encodeURIComponent(
-      `-- PROTOCOLE DE CONNEXION INITIALISÉ --\n\n` +
+
       `Identité : ${this.formData.name}\n` +
       `Contact : ${this.formData.email}\n\n` +
-      `Message :\n${this.formData.message}\n\n` +
-      `---------------------------------------`
+      `Message :\n${this.formData.message}\n\n`
     );
 
     // 3. SIMULATION UX : Petit temps de "calcul" pour l'effet Tech

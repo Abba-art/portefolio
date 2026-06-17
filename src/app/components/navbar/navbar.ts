@@ -19,7 +19,7 @@ export class NavbarComponent {
   private lastScrollY = 0;
   private isBrowser: boolean;
 
-  // Liste complète de tes sections dans l'ordre d'apparition
+  // Liste complète des sections dans l'ordre d'apparition
   private sections = ['hero', 'about', 'projects', 'certifications-intro', 'certs-list', 'contact'];
 
   constructor(@Inject(PLATFORM_ID) platformId: Object) {
@@ -39,23 +39,24 @@ export class NavbarComponent {
       const element = document.getElementById(section);
       if (element) {
         const rect = element.getBoundingClientRect();
+        // Si le haut de la section a dépassé le tiers supérieur de l'écran
         if (rect.top <= window.innerHeight / 3) {
           current = section;
         }
       }
     }
 
-    // Le Zoom Intro et la Liste des certifications allument le même onglet "Certifications"
+    // Le Zoom Intro et la Liste des certifications allument le même onglet
     this.activeSection = (current === 'certifications-intro' || current === 'certs-list') ? 'certs-list' : current;
 
-    // MASQUAGE INTELLIGENT
+    // MASQUAGE INTELLIGENT DE LA NAVBAR
     if (current === 'certifications-intro') {
-      this.isNavbarHidden = true; // On cache la navbar PENDANT le grand zoom
+      this.isNavbarHidden = true; // Cachée pendant l'animation de grand zoom
     } else if (currentScrollY > this.lastScrollY && currentScrollY > 100) {
-      this.isNavbarHidden = true; // On descend = on cache
+      this.isNavbarHidden = true; // Scroll vers le bas = on cache
       this.closeMobileMenu();
     } else {
-      this.isNavbarHidden = false; // On remonte = on affiche
+      this.isNavbarHidden = false; // Scroll vers le haut = on affiche
     }
 
     this.lastScrollY = currentScrollY;
@@ -74,7 +75,7 @@ export class NavbarComponent {
     const targetSection = section === 'certs-list' ? 'certifications-intro' : section;
 
     this.activeSection = section;
-    this.closeMobileMenu();
+    this.closeMobileMenu(); // Ferme le menu mobile automatiquement si ouvert
 
     const element = document.getElementById(targetSection);
     if (element) {

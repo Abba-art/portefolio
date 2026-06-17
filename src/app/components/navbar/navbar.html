@@ -1,8 +1,9 @@
 <nav class="navbar" [class.scrolled]="isScrolled" [class.hidden]="isNavbarHidden">
-  <app-logo (click)="scrollTo('hero')"></app-logo>
+  <app-logo (click)="scrollTo('hero')" class="cursor-pointer"></app-logo>
 
-  <button class="mobile-toggle" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen" aria-label="Menu">
-    <span></span><span></span><span></span>
+  <button class="mobile-toggle" (click)="toggleMobileMenu()" [class.active]="isMobileMenuOpen" aria-label="Menu mobile">
+    <span></span>
+    <span></span>
   </button>
 
   <div class="nav-content" [class.open]="isMobileMenuOpen">
@@ -10,13 +11,11 @@
       <li [class.active]="activeSection === 'hero'" (click)="scrollTo('hero')">Home</li>
       <li [class.active]="activeSection === 'about'" (click)="scrollTo('about')">About</li>
       <li [class.active]="activeSection === 'projects'" (click)="scrollTo('projects')">Projects</li>
-
       <li [class.active]="activeSection === 'certs-list'" (click)="scrollTo('certs-list')">Certifications</li>
-
       <li [class.active]="activeSection === 'contact'" (click)="scrollTo('contact')">Contact</li>
     </ul>
 
-    <div class="nav-action" (click)="closeMobileMenu()">
+    <div class="nav-action" (click)="scrollTo('contact')">
       <app-button variant="primary">Hire Me</app-button>
     </div>
   </div>
