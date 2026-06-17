@@ -1,10 +1,11 @@
-import { Component, ElementRef, HostListener, Inject, PLATFORM_ID, OnDestroy } from '@angular/core';
+import { Component, ElementRef, HostListener, Inject, PLATFORM_ID, OnDestroy, Renderer2 } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 
 interface Certification {
   id: string;
   title: string;
   issuer: string;
+  imageUrl: string;
   specifications: string[];
 }
 
@@ -18,29 +19,21 @@ interface Certification {
 export class CertificationsListComponent implements OnDestroy {
   isVisible = false;
   selectedCert: Certification | null = null;
+  isDrawerOpen = false;
+
   private isBrowser: boolean;
+  private closeTimeout: any;
 
   certifications: Certification[] = [
-    {
-      id: '01', title: 'Responsive Web Design', issuer: 'freeCodeCamp',
-      specifications: ['HTML5 Semantic Structuring', 'CSS3 Flexbox & Grid', 'Responsive Media Queries', 'Web Accessibility (a11y)']
-    },
-    {
-      id: '02', title: 'JS Algorithms & Data Structures', issuer: 'freeCodeCamp',
-      specifications: ['ES6+ Syntax', 'Object-Oriented Programming (OOP)', 'Algorithmic Problem Solving', 'Functional Programming']
-    },
-    {
-      id: '03', title: 'Front End Development Libraries', issuer: 'freeCodeCamp',
-      specifications: ['React Component Architecture', 'State Management (Redux)', 'CSS Frameworks (Tailwind)', 'Sass/SCSS Preprocessing']
-    },
-    {
-      id: '04', title: 'Back End Development & APIs', issuer: 'freeCodeCamp',
-      specifications: ['Node.js Runtime', 'Express.js Routing', 'MongoDB Database Management', 'Mongoose ODM']
-    }
+    { id: '01', title: 'Legacy Responsive Web Design V8', issuer: 'freeCodeCamp', imageUrl: '/certifications/cert1.png', specifications: ['HTML5 Semantic Architecture', 'CSS3 Flexbox & CSS Grid', 'Responsive Media Queries', 'Web Accessibility (a11y)'] },
+    { id: '02', title: 'Data Visualization V8', issuer: 'freeCodeCamp', imageUrl: '/certifications/cert2.png', specifications: ['D3.js Data Binding & SVGs', 'JSON/API Data Fetching', 'Dynamic Scales & Axes', 'Interactive Tooltips & Mappings'] },
+    { id: '03', title: 'Front-End Development Libraries V8', issuer: 'freeCodeCamp', imageUrl: '/certifications/cert3.png', specifications: ['React Component Architecture', 'State Management (Redux)', 'Bootstrap & CSS Frameworks', 'Sass/SCSS Preprocessing'] },
+    { id: '04', title: 'JavaScript Algorithms & Data Structures V8', issuer: 'freeCodeCamp', imageUrl: '/certifications/cert4.png', specifications: ['ES6+ Syntax & Features', 'Object-Oriented Programming (OOP)', 'Algorithmic Problem Solving', 'Functional Programming'] }
   ];
 
   constructor(
     private el: ElementRef,
+    private renderer: Renderer2, // Bonne pratique Angular pour manipuler le DOM
     @Inject(PLATFORM_ID) platformId: Object
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
@@ -49,25 +42,39 @@ export class CertificationsListComponent implements OnDestroy {
   @HostListener('window:scroll', [])
   onWindowScroll() {
     if (!this.isBrowser || this.isVisible) return;
-
     const rect = this.el.nativeElement.getBoundingClientRect();
-    // Déclenchement quand la section est à 80% visible
-    if (rect.top < window.innerHeight * 0.80) {
+    if (rect.top < window.innerHeight * 0.85) {
       this.isVisible = true;
     }
   }
 
   openDetails(cert: Certification) {
+    clearTimeout(this.closeTimeout);
     this.selectedCert = cert;
-    if (this.isBrowser) document.body.style.overflow = 'hidden';
+
+    if (this.isBrowser) {
+      this.renderer.setStyle(document.body, 'overflow', 'hidden');
+    }
+
+    // Délai minimal pour déclencher la transition CSS après la création du DOM
+    setTimeout(() => this.isDrawerOpen = true, 10);
   }
 
   closeDetails() {
-    this.selectedCert = null;
-    if (this.isBrowser) document.body.style.overflow = '';
+    this.isDrawerOpen = false;
+
+    if (this.isBrowser) {
+      this.renderer.removeStyle(document.body, 'overflow');
+    }
+
+    // Attente de la fin de l'animation CSS (400ms) avant destruction du composant
+    this.closeTimeout = setTimeout(() => this.selectedCert = null, 400);
   }
 
   ngOnDestroy() {
-    if (this.isBrowser) document.body.style.overflow = '';
+    if (this.isBrowser) {
+      this.renderer.removeStyle(document.body, 'overflow');
+    }
+    clearTimeout(this.closeTimeout);
   }
 }

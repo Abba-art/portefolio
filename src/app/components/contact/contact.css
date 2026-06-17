@@ -1,0 +1,151 @@
+/* --- GLOBAL WRAPPER --- */
+.contact-wrapper {
+  position: relative; width: 100%; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; padding: 6rem 5rem; background-color: var(--bg-color); z-index: 10;
+}
+
+.aurora-container {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0; opacity: 0.6; pointer-events: none;
+}
+
+.contact-content {
+  position: relative; z-index: 2; width: 100%; max-width: 1400px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+}
+
+/* --- LEFT COLUMN (TEXT) --- */
+.contact-info { color: var(--text-color); }
+.contact-title { font-size: 4.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 2rem; text-transform: uppercase;}
+.accent-text { color: var(--accent-color); }
+.contact-desc { font-family: 'Roboto Mono', monospace; font-size: 1.1rem; line-height: 1.6; opacity: 0.8; margin-bottom: 4rem; max-width: 500px; }
+
+.info-grid { display: grid; gap: 2rem; }
+.info-block { display: flex; flex-direction: column; gap: 0.5rem; }
+.info-label { font-family: 'Roboto Mono', monospace; font-size: 0.85rem; opacity: 0.5; }
+.info-value { font-size: 1.2rem; font-weight: 700; }
+
+.mail-link, .social-links a { font-family: 'Roboto Mono', monospace; font-weight: 700; color: var(--text-color); text-decoration: none; position: relative; padding-bottom: 0.2rem; transition: color 0.3s; }
+.mail-link::after, .social-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0%; height: 2px; background-color: var(--accent-color); transition: width 0.3s ease; }
+.mail-link:hover, .social-links a:hover { color: var(--accent-color); }
+.mail-link:hover::after, .social-links a:hover::after { width: 100%; }
+.social-links { display: flex; gap: 1.5rem; }
+
+/* --- RIGHT COLUMN (GLASSMORPHISM FORM) --- */
+.glass-form {
+  background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1); padding: 3.5rem; display: flex; flex-direction: column; gap: 2.5rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2); animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+/* HEADER & BARCODE */
+.form-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; }
+.form-header h3 { font-family: 'Roboto Mono', monospace; font-size: 1.1rem; font-weight: 700; color: var(--accent-color); opacity: 0.8; margin: 0;}
+
+/* Le faux code barre généré en CSS pur (Réintégré !) */
+.barcode {
+  width: 80px; height: 15px; opacity: 0.3; transition: all 0.4s ease;
+  background-image: linear-gradient(to right,
+    var(--text-color) 0%, var(--text-color) 10%, transparent 10%, transparent 15%,
+    var(--text-color) 15%, var(--text-color) 25%, transparent 25%, transparent 35%,
+    var(--text-color) 35%, var(--text-color) 40%, transparent 40%, transparent 50%,
+    var(--text-color) 50%, var(--text-color) 70%, transparent 70%, transparent 80%,
+    var(--text-color) 80%, var(--text-color) 90%, transparent 90%, transparent 100%
+  );
+}
+
+/* L'animation du code barre quand le formulaire est survolé */
+.glass-form:hover .barcode { opacity: 0.8; filter: drop-shadow(0 0 5px var(--accent-color)); }
+
+/* --- INPUTS & FLOATING LABELS --- */
+.input-group { position: relative; width: 100%; margin-bottom: 0.5rem;}
+.input-group input, .input-group textarea {
+  width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding: 1rem 0; font-family: 'Roboto Mono', monospace; font-size: 1rem; color: var(--text-color);
+  outline: none; resize: none; transition: border-color 0.3s;
+}
+
+.input-group label {
+  position: absolute; top: 1rem; left: 0; font-family: 'Roboto Mono', monospace; font-size: 1rem;
+  color: var(--text-color); opacity: 0.5; pointer-events: none; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.input-border {
+  position: absolute; bottom: 0; left: 0; width: 0%; height: 2px;
+  background-color: var(--accent-color); transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.input-group input:focus ~ label, .input-group textarea:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label, .input-group textarea:not(:placeholder-shown) ~ label {
+  top: -1.2rem; font-size: 0.8rem; color: var(--accent-color); opacity: 1;
+}
+
+.input-group input:focus ~ .input-border, .input-group textarea:focus ~ .input-border { width: 100%; }
+
+/* --- GESTION DES ERREURS --- */
+.error-msg {
+  position: absolute; bottom: -1.5rem; left: 0; font-family: 'Roboto Mono', monospace;
+  font-size: 0.75rem; color: #ff4444; opacity: 0; transform: translateY(-5px); transition: all 0.3s ease;
+}
+
+.input-group.has-error input, .input-group.has-error textarea { border-bottom-color: rgba(255, 68, 68, 0.3); }
+.input-group.has-error label { color: #ff4444 !important; opacity: 1; }
+.input-group.has-error .input-border { background-color: #ff4444; width: 100%; }
+.input-group.has-error .error-msg { opacity: 1; transform: translateY(0); }
+
+/* --- SUBMIT BUTTON --- */
+.submit-btn {
+  background-color: transparent; border: 1px solid var(--text-color); color: var(--text-color);
+  padding: 1.2rem 2rem; font-family: 'Roboto Mono', monospace; font-size: 1rem; font-weight: 800;
+  cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  transition: all 0.3s ease; overflow: hidden; position: relative; margin-top: 1rem;
+}
+
+.submit-btn::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background-color: var(--accent-color); transition: left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); z-index: -1;
+}
+
+.submit-btn:not(:disabled):hover { border-color: var(--accent-color); color: var(--bg-color); }
+.submit-btn:not(:disabled):hover::before { left: 0; }
+.submit-btn:not(:disabled):hover svg { transform: translateX(5px); }
+.submit-btn svg { transition: transform 0.3s ease; }
+
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.loading-text { animation: pulse 1.5s infinite; color: var(--accent-color); }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* --- SUCCESS VIEW (NATIVE MAIL APP REDIRECT) --- */
+.success-view { text-align: center; align-items: center; justify-content: center; min-height: 450px; }
+.success-icon {
+  width: 80px; height: 80px; border-radius: 50%; background-color: var(--accent-color);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
+  box-shadow: 0 0 30px rgba(255, 165, 0, 0.4); animation: popIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes popIn { 0% { transform: scale(0); } 70% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+.success-title { font-family: 'Roboto Mono', monospace; font-size: 1.8rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-color); }
+.success-desc { font-size: 1rem; opacity: 0.7; margin-bottom: 2.5rem; max-width: 80%; line-height: 1.6; }
+
+.reset-btn {
+  background: transparent; border: none; color: var(--accent-color); font-family: 'Roboto Mono', monospace;
+  font-size: 0.9rem; font-weight: 700; cursor: pointer; text-decoration: underline; transition: opacity 0.3s;
+}
+.reset-btn:hover { opacity: 0.7; }
+
+/* --- ENTRY ANIMATIONS --- */
+.animate-left { opacity: 0; transform: translateX(-50px); transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-right { opacity: 0; transform: translateX(50px); transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
+.contact-wrapper.is-visible .animate-left { opacity: 1; transform: translateX(0); }
+.contact-wrapper.is-visible .animate-right { opacity: 1; transform: translateX(0); }
+
+/* --- RESPONSIVE MOBILE --- */
+@media screen and (max-width: 1024px) {
+  .contact-wrapper { padding: 4rem 2rem; }
+  .contact-content { grid-template-columns: 1fr; gap: 4rem; }
+  .contact-title { font-size: 3rem; }
+  .glass-form { padding: 2rem; }
+}

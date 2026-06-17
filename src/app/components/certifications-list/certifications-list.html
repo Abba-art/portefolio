@@ -1,4 +1,4 @@
-<section id="certs-list" class="certs-wrapper" [class.is-visible]="isVisible">
+<section id="certs-list" class="certs-wrapper" [class.is-visible]="isVisible" [class.modal-active]="selectedCert">
 
   <div class="certs-container">
 
@@ -10,24 +10,26 @@
     <div class="certs-grid">
       <article class="cert-card"
                *ngFor="let cert of certifications; let i = index"
-               [style.animation-delay]="(i * 0.15) + 's'"
+               [style.transition-delay]="(i * 0.1) + 's'"
                (click)="openDetails(cert)">
 
-        <div class="cert-glow"></div>
-
-        <div class="cert-top-bar">
-          <span class="cert-id">[{{ cert.id }}]</span>
-          <span class="cert-status">VALIDATED</span>
+        <div class="cert-image-wrapper">
+          <div class="image-overlay"></div>
+          <img [src]="cert.imageUrl" [alt]="cert.title" class="cert-image" loading="lazy">
         </div>
 
         <div class="cert-content">
-          <h3 class="cert-title">{{ cert.title }}</h3>
-          <span class="cert-issuer">Authority: {{ cert.issuer }}</span>
-        </div>
+          <div class="cert-top-bar">
+            <span class="cert-id">[{{ cert.id }}]</span>
+            <span class="cert-status">VALIDATED</span>
+          </div>
 
-        <div class="cert-footer">
-          <div class="barcode"></div>
-          <span class="view-details">DETAILS <span class="arrow">→</span></span>
+          <h3 class="cert-title">{{ cert.title }}</h3>
+
+          <div class="cert-footer">
+            <div class="cyber-barcode"></div>
+            <span class="view-details">INSPECT_DATA <span class="arrow">→</span></span>
+          </div>
         </div>
 
       </article>
@@ -35,15 +37,16 @@
 
   </div>
 
-  <div class="drawer-overlay" [class.active]="selectedCert" (click)="closeDetails()">
-    <div class="drawer-panel" [class.active]="selectedCert" (click)="$event.stopPropagation()">
+  <div class="drawer-overlay" [class.active]="isDrawerOpen" (click)="closeDetails()" *ngIf="selectedCert">
+    <div class="drawer-panel" [class.active]="isDrawerOpen" (click)="$event.stopPropagation()">
 
-      <header class="drawer-header" *ngIf="selectedCert">
+      <header class="drawer-header">
         <div class="drawer-meta">
-          <span class="drawer-id">{{ selectedCert.id }}</span>
-          <span class="drawer-issuer">{{ selectedCert.issuer }}</span>
+          <span class="drawer-id">ID // {{ selectedCert.id }}</span>
+          <span class="drawer-issuer">AUTH // {{ selectedCert.issuer }}</span>
         </div>
         <h2>{{ selectedCert.title }}</h2>
+
         <button class="close-btn" (click)="closeDetails()" aria-label="Fermer">
           <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -52,7 +55,15 @@
         </button>
       </header>
 
-      <div class="drawer-body" *ngIf="selectedCert">
+      <div class="drawer-body">
+        <div class="drawer-image-preview">
+            <img [src]="selectedCert.imageUrl" [alt]="selectedCert.title">
+        </div>
+
+        <div class="status-indicator">
+          <span class="pulse-dot"></span> STATUS: ACTIVE & VERIFIED
+        </div>
+
         <h4>// SKILLS_VALIDATED_</h4>
         <ul class="skills-list">
           <li *ngFor="let spec of selectedCert.specifications">

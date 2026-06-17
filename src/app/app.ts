@@ -7,13 +7,14 @@ import { ProjectsSectionComponent } from './components/projects-section/projects
 import { CertificationsListComponent } from "./components/certifications-list/certifications-list";
 import { CertificationsIntroComponent } from './components/certifications-intro/certifications-intro';
 import { AuroraBackgroundComponent } from "./components/aurora-background/aurora-background";
+import { ContactComponent } from "./components/contact/contact";
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',
-  imports: [HeroSection, NavbarComponent, AboutSectionComponent, ProjectsSectionComponent, CertificationsIntroComponent, CertificationsListComponent, AuroraBackgroundComponent],
+  imports: [HeroSection, NavbarComponent, AboutSectionComponent, ProjectsSectionComponent, CertificationsIntroComponent, CertificationsListComponent, ContactComponent],
 })
 export class App {
-  protected readonly title = signal('n');
+  protected readonly title = signal('Abba portefolio web developer');
 }

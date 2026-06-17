@@ -77,9 +77,9 @@ src/app/
 
 * **Name:** Djibrila Ibrahim (Abba)
 * **Role:** Full-Stack Web Developer
-* **Location:** Douala, Cameroon
-* **LinkedIn:** [Your LinkedIn Link]
-* **GitHub:** [Your GitHub Link]
+* **LinkedIn:** [\[Your LinkedIn Link\]](https://www.linkedin.com/in/djibril-ibrahim-1722993a4?utm_source=share_via&utm_content=profile&utm_medium=member_ios)
+* **GitHub:** https://github.com/Abba-art
+* **Mail:** iabba1374@gmail.com
 
 ---
 
