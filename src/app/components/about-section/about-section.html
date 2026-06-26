@@ -17,7 +17,7 @@
         <div class="experience-badge hover-float">
           <div class="badge-content">
             <span class="years">{{ animatedYears | number:'2.0-0' }}</span>
-            <span class="text">Years of<br>Experience</span>
+            <span class="text" [innerHTML]="t().yearsLabel.replace('\\n', '<br>')"></span>
           </div>
           <div class="badge-decor"></div>
         </div>
@@ -27,17 +27,15 @@
     <div class="about-text-col glass-card animate-right delay-2">
 
       <div class="text-content-inner">
-        <h2 class="section-title">Read About My Coding Journey!</h2>
+        <h2 class="section-title">{{ t().title }}</h2>
 
-        <p class="about-description">
-          As a Software Engineering student and Full-Stack Developer, I transform complex problems into elegant, scalable digital solutions. From designing intuitive interfaces to architecting robust backend systems, my journey is driven by a relentless passion for modern web technologies and continuous learning.
-        </p>
+        <p class="about-description">{{ t().description }}</p>
 
         <div class="skills-container delay-3">
 
           <div class="skill skill-hover">
             <div class="skill-info">
-              <span class="skill-name">Frontend (Angular, React, Next.js)</span>
+              <span class="skill-name">{{ t().skills.frontend }}</span>
               <span class="skill-percent">90%</span>
             </div>
             <div class="progress-bar"><div class="progress-fill" style="--target-width: 90%;"></div></div>
@@ -45,7 +43,7 @@
 
           <div class="skill skill-hover">
             <div class="skill-info">
-              <span class="skill-name">Backend (Node.js, NestJS, AdonisJS, HonoJS)</span>
+              <span class="skill-name">{{ t().skills.backend }}</span>
               <span class="skill-percent">85%</span>
             </div>
             <div class="progress-bar"><div class="progress-fill" style="--target-width: 85%;"></div></div>
@@ -53,7 +51,7 @@
 
           <div class="skill skill-hover">
             <div class="skill-info">
-              <span class="skill-name">Databases (PostgreSQL, Prisma)</span>
+              <span class="skill-name">{{ t().skills.databases }}</span>
               <span class="skill-percent">85%</span>
             </div>
             <div class="progress-bar"><div class="progress-fill" style="--target-width: 85%;"></div></div>
@@ -61,7 +59,7 @@
 
           <div class="skill skill-hover">
             <div class="skill-info">
-              <span class="skill-name">UI/UX Design</span>
+              <span class="skill-name">{{ t().skills.uiux }}</span>
               <span class="skill-percent">75%</span>
             </div>
             <div class="progress-bar"><div class="progress-fill" style="--target-width: 75%;"></div></div>
@@ -70,8 +68,8 @@
         </div>
 
         <div class="buttons delay-4">
-          <app-button href="#contact">Hire Me!</app-button>
-          <app-button href="#about" variant="secondary">About Me</app-button>
+          <app-button href="#contact">{{ t().hireMe }}</app-button>
+          <app-button href="#about" variant="secondary">{{ t().aboutBtn }}</app-button>
         </div>
       </div>
 

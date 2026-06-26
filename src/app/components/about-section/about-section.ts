@@ -1,18 +1,35 @@
-import { Component, ElementRef, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, ChangeDetectorRef, NgZone } from '@angular/core';
-import { isPlatformBrowser, DecimalPipe } from '@angular/common'; // DecimalPipe est indispensable pour le format 'number' !
-import { ButtonComponent } from "../ui/button/button";
-import { SticksBackground } from "../sticks-background/sticks-background";
-import { AuroraBackgroundComponent } from "../aurora-background/aurora-background";
+import {
+  Component,
+  ElementRef,
+  AfterViewInit,
+  OnDestroy,
+  Inject,
+  PLATFORM_ID,
+  ChangeDetectorRef,
+  NgZone,
+  inject,
+  computed,
+} from '@angular/core';
+import { isPlatformBrowser, DecimalPipe } from '@angular/common';
+import { ButtonComponent } from '../ui/button/button';
+import { SticksBackground } from '../sticks-background/sticks-background';
+import { AuroraBackgroundComponent } from '../aurora-background/aurora-background';
+import { ThemeService } from '../../services/theme.service';
+import { TRANSLATIONS } from '../../i18n/translations';
 
 @Component({
   selector: 'app-about-section',
   standalone: true,
   templateUrl: './about-section.html',
   styleUrl: './about-section.css',
-  // ON IMPORTE TOUT ICI
-  imports: [ButtonComponent, DecimalPipe, SticksBackground, AuroraBackgroundComponent]
+  imports: [ButtonComponent, DecimalPipe, SticksBackground, AuroraBackgroundComponent],
 })
 export class AboutSectionComponent implements AfterViewInit, OnDestroy {
+  // --- i18n ---
+  private readonly themeService = inject(ThemeService);
+  readonly t = computed(() => TRANSLATIONS[this.themeService.lang()].about);
+
+  // --- État du composant ---
   isVisible = false;
   animatedYears = 0;
   private readonly targetYears = 4;
@@ -22,30 +39,31 @@ export class AboutSectionComponent implements AfterViewInit, OnDestroy {
 
   constructor(
     private el: ElementRef,
-    @Inject(PLATFORM_ID) platformId: Object,
+    @Inject(PLATFORM_ID) platformId: object,
     private cdr: ChangeDetectorRef,
-    private ngZone: NgZone // Permet de gérer les animations sans bloquer Angular
+    private ngZone: NgZone,
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
   }
 
-  ngAfterViewInit() {
+  ngAfterViewInit(): void {
     if (this.isBrowser) {
-      this.observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && !this.animationTriggered) {
-            this.isVisible = true;
-            this.animationTriggered = true;
-            this.cdr.detectChanges();
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !this.animationTriggered) {
+              this.isVisible = true;
+              this.animationTriggered = true;
+              this.cdr.detectChanges();
 
-            // Le grain de sel Senior : On attend 600ms (le temps que le badge apparaisse en CSS)
-            // avant de commencer à compter les années !
-            setTimeout(() => {
-              this.animateCounter();
-            }, 600);
-          }
-        });
-      }, { threshold: 0.25 }); // 25% de la section visible pour déclencher
+              setTimeout(() => {
+                this.animateCounter();
+              }, 600);
+            }
+          });
+        },
+        { threshold: 0.25 },
+      );
 
       this.observer.observe(this.el.nativeElement);
     } else {
@@ -54,27 +72,23 @@ export class AboutSectionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  private animateCounter() {
-    // On sort de la zone Angular pour des performances d'animation à 60 FPS
+  private animateCounter(): void {
     this.ngZone.runOutsideAngular(() => {
       let current = 0;
       const interval = setInterval(() => {
         current += 1;
-
-        // On rerentre dans Angular juste pour mettre à jour le chiffre à l'écran
         this.ngZone.run(() => {
           this.animatedYears = current;
           this.cdr.detectChanges();
         });
-
         if (current >= this.targetYears) {
           clearInterval(interval);
         }
-      }, 250); // Un chiffre tous les quarts de seconde, c'est très satisfaisant
+      }, 250);
     });
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     if (this.isBrowser && this.observer) {
       this.observer.disconnect();
     }

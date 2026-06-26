@@ -1,16 +1,25 @@
-import { Component, HostListener, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, HostListener, Inject, PLATFORM_ID, inject, computed } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { ButtonComponent } from "../ui/button/button";
-import { Logo } from "../ui/logo/logo";
+import { ButtonComponent } from '../ui/button/button';
+import { Logo } from '../ui/logo/logo';
+import { ThemeService } from '../../services/theme.service';
+import { TRANSLATIONS } from '../../i18n/translations';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
   templateUrl: './navbar.html',
   styleUrls: ['./navbar.css'],
-  imports: [ButtonComponent, Logo]
+  imports: [ButtonComponent, Logo],
 })
 export class NavbarComponent {
+  // --- Injection du service ---
+  readonly themeService = inject(ThemeService);
+
+  // --- Traductions réactives ---
+  readonly t = computed(() => TRANSLATIONS[this.themeService.lang()].nav);
+
+  // --- État de la navbar ---
   isScrolled = false;
   isNavbarHidden = false;
   isMobileMenuOpen = false;
@@ -19,67 +28,78 @@ export class NavbarComponent {
   private lastScrollY = 0;
   private isBrowser: boolean;
 
-  // Liste complète des sections dans l'ordre d'apparition
-  private sections = ['hero', 'about', 'projects', 'certifications-intro', 'certs-list', 'contact'];
+  private readonly sections = [
+    'hero',
+    'about',
+    'projects',
+    'certifications-intro',
+    'certs-list',
+    'contact',
+  ];
 
-  constructor(@Inject(PLATFORM_ID) platformId: Object) {
+  constructor(@Inject(PLATFORM_ID) platformId: object) {
     this.isBrowser = isPlatformBrowser(platformId);
   }
 
   @HostListener('window:scroll', [])
-  onWindowScroll() {
+  onWindowScroll(): void {
     if (!this.isBrowser) return;
 
     const currentScrollY = window.scrollY;
     this.isScrolled = currentScrollY > 50;
 
-    // SCROLL SPY DYNAMIQUE : Détecte la section actuellement à l'écran
+    // Scroll-spy dynamique
     let current = 'hero';
     for (const section of this.sections) {
       const element = document.getElementById(section);
       if (element) {
         const rect = element.getBoundingClientRect();
-        // Si le haut de la section a dépassé le tiers supérieur de l'écran
         if (rect.top <= window.innerHeight / 3) {
           current = section;
         }
       }
     }
 
-    // Le Zoom Intro et la Liste des certifications allument le même onglet
-    this.activeSection = (current === 'certifications-intro' || current === 'certs-list') ? 'certs-list' : current;
+    this.activeSection =
+      current === 'certifications-intro' || current === 'certs-list' ? 'certs-list' : current;
 
-    // MASQUAGE INTELLIGENT DE LA NAVBAR
+    // Masquage intelligent
     if (current === 'certifications-intro') {
-      this.isNavbarHidden = true; // Cachée pendant l'animation de grand zoom
+      this.isNavbarHidden = true;
     } else if (currentScrollY > this.lastScrollY && currentScrollY > 100) {
-      this.isNavbarHidden = true; // Scroll vers le bas = on cache
+      this.isNavbarHidden = true;
       this.closeMobileMenu();
     } else {
-      this.isNavbarHidden = false; // Scroll vers le haut = on affiche
+      this.isNavbarHidden = false;
     }
 
     this.lastScrollY = currentScrollY;
   }
 
-  toggleMobileMenu() {
+  toggleMobileMenu(): void {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
   }
 
-  closeMobileMenu() {
+  closeMobileMenu(): void {
     this.isMobileMenuOpen = false;
   }
 
-  scrollTo(section: string) {
-    // Si on clique sur Certifications, on envoie vers le zoom intro
+  scrollTo(section: string): void {
     const targetSection = section === 'certs-list' ? 'certifications-intro' : section;
-
     this.activeSection = section;
-    this.closeMobileMenu(); // Ferme le menu mobile automatiquement si ouvert
+    this.closeMobileMenu();
 
     const element = document.getElementById(targetSection);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
+  }
+
+  toggleLang(): void {
+    this.themeService.toggleLang();
   }
 }

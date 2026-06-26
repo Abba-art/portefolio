@@ -1,7 +1,19 @@
-import { Component, ElementRef, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common'; // L'outil magique d'Angular pour le SSR
-import { AuroraBackgroundComponent } from "../aurora-background/aurora-background";
-import { SticksBackground } from "../sticks-background/sticks-background";
+import {
+  Component,
+  ElementRef,
+  AfterViewInit,
+  OnDestroy,
+  Inject,
+  PLATFORM_ID,
+  ChangeDetectorRef,
+  inject,
+  computed,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { AuroraBackgroundComponent } from '../aurora-background/aurora-background';
+import { SticksBackground } from '../sticks-background/sticks-background';
+import { ThemeService } from '../../services/theme.service';
+import { TRANSLATIONS } from '../../i18n/translations';
 
 @Component({
   selector: 'app-hero-section',
@@ -11,41 +23,43 @@ import { SticksBackground } from "../sticks-background/sticks-background";
   styleUrl: './hero-section.css',
 })
 export class HeroSection implements AfterViewInit, OnDestroy {
+  // --- i18n ---
+  private readonly themeService = inject(ThemeService);
+  readonly t = computed(() => TRANSLATIONS[this.themeService.lang()].hero);
+
+  // --- Visibilité ---
   isVisible = false;
   private observer!: IntersectionObserver;
   private isBrowser: boolean;
 
   constructor(
     private el: ElementRef,
-    @Inject(PLATFORM_ID) platformId: Object,
-    // INJECTION DU ChangeDetectorRef
-    private cdr: ChangeDetectorRef
+    @Inject(PLATFORM_ID) platformId: object,
+    private cdr: ChangeDetectorRef,
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
   }
 
-  ngAfterViewInit() {
-    // On ne lance l'Observer QUE si on est dans le navigateur de l'utilisateur
+  ngAfterViewInit(): void {
     if (this.isBrowser) {
-      this.observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            this.isVisible = true;
-            // ON FORCE ANGULAR À METTRE À JOUR L'AFFICHAGE IMMÉDIATEMENT
-            this.cdr.detectChanges();
-          }
-        });
-      }, { threshold: 0.2 });
-
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              this.isVisible = true;
+              this.cdr.detectChanges();
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
       this.observer.observe(this.el.nativeElement);
     } else {
-      // Si on est sur le serveur (SSR), on dit que c'est visible par défaut
-      // pour que le HTML soit généré correctement pour le SEO.
       this.isVisible = true;
     }
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     if (this.isBrowser && this.observer) {
       this.observer.disconnect();
     }

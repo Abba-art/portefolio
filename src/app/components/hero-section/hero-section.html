@@ -6,32 +6,24 @@
 
   <section class="left-content-header" aria-labelledby="hero-title">
     <div class="title">
-      <span class="welcome-badge animate-item delay-1" role="text">Hello, I am</span>
-      <h1 id="hero-title" class="animate-item delay-2">Djibrila Ibrahim</h1>
-      <h2 class="main-subtitle animate-item delay-3">Full-Stack Software Engineer & UI/UX Designer</h2>
-      <p class="short-bio animate-item delay-4">
-        I architect and build scalable web applications, robust backend systems, and craft exceptional, user-centric interfaces. Passionate about modern JavaScript ecosystems and high-performance digital solutions.
-      </p>
+      <span class="welcome-badge animate-item delay-1" role="text">{{ t().badge }}</span>
+      <h1 id="hero-title" class="animate-item delay-2">{{ t().name }}</h1>
+      <h2 class="main-subtitle animate-item delay-3">{{ t().subtitle }}</h2>
+      <p class="short-bio animate-item delay-4">{{ t().bio }}</p>
     </div>
 
     <nav class="buttons animate-item delay-5" aria-label="Liens d'action principaux">
-      <a href="#contact" class="btn-primary highlight-btn" aria-label="Télécharger le CV">
-        Contact me
-      </a>
-      <a href="#projects" class="btn-secondary highlight-btn" aria-label="Voir les projets récents">
-        Explore My Work
-      </a>
+      <a href="#contact" class="btn-primary highlight-btn">{{ t().cta }}</a>
+      <a href="#projects" class="btn-secondary highlight-btn">{{ t().ctaSecondary }}</a>
     </nav>
   </section>
 
   <aside class="right-content-header animate-item delay-6" aria-hidden="true">
     <div class="image-3d-wrapper">
-
       <picture>
         <source srcset="/img/me-dark.png" media="(prefers-color-scheme: dark)">
         <img src="/img/me-light.png" alt="Photo de profil de Djibrila Ibrahim" class="image-layer">
       </picture>
-
     </div>
   </aside>
 

@@ -1,32 +1,65 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
 
-:root {
-  color-scheme: light dark;
-  --bg-color: light-dark(#ffffff, #0c0c0c);
-  --text-color: light-dark(#1a1a1a, #ffffff);
-  --accent-color: light-dark(#ff5e00, #ff5e00);
-  --secondary-color: light-dark(#0051ff, #3b82f6);
-  --neon-pink: light-dark(#ff00ea, #ff00ea);
-  --glass-bg: light-dark(rgba(255, 255, 255, 0.75), rgba(12, 12, 12, 0.75));
+/* =========================================================
+   DESIGN TOKENS — Thème contrôlé par [data-theme] sur <html>
+   Le fallback reste la préférence système (prefers-color-scheme)
+   ========================================================= */
 
-  /* --- C'est ici que la magie opère ! --- */
-  /* Ton image devient DYNAMIQUE, comme le reste des variables */
-  --profile-img: light-dark(url('/assets/img/me-light.png'), url('/assets/img/me-dark.png'));
+:root {
+  /* --- Palette Light (défaut système) --- */
+  --bg-color: #ffffff;
+  --text-color: #1a1a1a;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+
+  /* --- Invariants --- */
+  --accent-color: #ff5e00;
+  --secondary-color: #0051ff;
+  --neon-pink: #ff00ea;
+
+  /* --- Transitions globales de thème --- */
+  --theme-transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
 }
 
-/* Nous n'avons plus besoin des définitions spécifiques dans .dark et .light
-   car tout est géré automatiquement par le navigateur grâce à light-dark() */
+/* Thème Dark — soit via la préférence système, soit via data-theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-color: #0c0c0c;
+    --text-color: #ffffff;
+    --glass-bg: rgba(12, 12, 12, 0.75);
+    --secondary-color: #3b82f6;
+  }
+}
 
-*, *::after, *::before {
+/* Override forcé via le ThemeService */
+[data-theme='dark'] {
+  --bg-color: #0c0c0c;
+  --text-color: #ffffff;
+  --glass-bg: rgba(12, 12, 12, 0.75);
+  --secondary-color: #3b82f6;
+}
+
+[data-theme='light'] {
+  --bg-color: #ffffff;
+  --text-color: #1a1a1a;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --secondary-color: #0051ff;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*,
+*::after,
+*::before {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: "Roboto Mono", monospace;
+  font-family: 'Roboto Mono', monospace;
 }
 
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  transition: background-color 0.3s ease;
+  transition: var(--theme-transition);
   overflow-x: hidden;
 }
