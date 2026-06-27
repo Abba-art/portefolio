@@ -20,10 +20,15 @@
 
   <aside class="right-content-header animate-item delay-6" aria-hidden="true">
     <div class="image-3d-wrapper">
-      <picture>
-        <source srcset="/img/me-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="/img/me-light.png" alt="Photo de profil de Djibrila Ibrahim" class="image-layer">
-      </picture>
+      <!--
+        Binding réactif : isDark() suit le ThemeService Angular
+        et change l'image instantanément lors du toggle de thème.
+      -->
+      <img
+        [src]="isDark() ? '/img/me-dark.png' : '/img/me-light.png'"
+        alt="Photo de profil de Djibrila Ibrahim"
+        class="image-layer theme-image"
+      >
     </div>
   </aside>
 

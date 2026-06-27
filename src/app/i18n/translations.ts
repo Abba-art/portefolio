@@ -33,7 +33,7 @@ export const TRANSLATIONS = {
         databases: 'Databases (PostgreSQL, Prisma)',
         uiux: 'UI/UX Design',
       },
-      hireMe: 'Hire Me!',
+      hireMe: 'Download CV',
       aboutBtn: 'About Me',
     },
 
@@ -74,6 +74,9 @@ export const TRANSLATIONS = {
           role: 'FULL-STACK',
         },
       ],
+      viewLive: 'VIEW LIVE SITE ↗',
+      viewGithub: 'GITHUB SOURCE ↗',
+      close: '← BACK TO LIST',
     },
 
     // --- Certifications ---
@@ -188,6 +191,9 @@ export const TRANSLATIONS = {
           role: 'FULL-STACK',
         },
       ],
+      viewLive: 'VOIR LE SITE ↗',
+      viewGithub: 'CODE SOURCE ↗',
+      close: '← RETOUR AU CLASSEMENT',
     },
 
     // --- Certifications ---

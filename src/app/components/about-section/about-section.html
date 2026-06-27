@@ -1,5 +1,5 @@
 <section id="about" class="about-container" [class.is-visible]="isVisible">
-<app-aurora-background></app-aurora-background>
+  <app-aurora-background></app-aurora-background>
   <div class="background-sticks-wrapper">
     <app-sticks-background></app-sticks-background>
   </div>
@@ -11,7 +11,8 @@
 
         <picture>
           <source srcset="/img/me-dark.png" media="(prefers-color-scheme: dark)">
-          <img src="/img/me-light.png" alt="Djibrila Ibrahim" class="grayscale-img" loading="eager" fetchpriority="high">
+          <img src="/img/me-light.png" alt="Djibrila Ibrahim" class="grayscale-img" loading="eager"
+            fetchpriority="high">
         </picture>
 
         <div class="experience-badge hover-float">
@@ -38,7 +39,9 @@
               <span class="skill-name">{{ t().skills.frontend }}</span>
               <span class="skill-percent">90%</span>
             </div>
-            <div class="progress-bar"><div class="progress-fill" style="--target-width: 90%;"></div></div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="--target-width: 90%;"></div>
+            </div>
           </div>
 
           <div class="skill skill-hover">
@@ -46,7 +49,9 @@
               <span class="skill-name">{{ t().skills.backend }}</span>
               <span class="skill-percent">85%</span>
             </div>
-            <div class="progress-bar"><div class="progress-fill" style="--target-width: 85%;"></div></div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="--target-width: 85%;"></div>
+            </div>
           </div>
 
           <div class="skill skill-hover">
@@ -54,7 +59,9 @@
               <span class="skill-name">{{ t().skills.databases }}</span>
               <span class="skill-percent">85%</span>
             </div>
-            <div class="progress-bar"><div class="progress-fill" style="--target-width: 85%;"></div></div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="--target-width: 85%;"></div>
+            </div>
           </div>
 
           <div class="skill skill-hover">
@@ -62,14 +69,18 @@
               <span class="skill-name">{{ t().skills.uiux }}</span>
               <span class="skill-percent">75%</span>
             </div>
-            <div class="progress-bar"><div class="progress-fill" style="--target-width: 75%;"></div></div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="--target-width: 75%;"></div>
+            </div>
           </div>
 
         </div>
 
         <div class="buttons delay-4">
           <app-button href="#contact">{{ t().hireMe }}</app-button>
-          <app-button href="#about" variant="secondary">{{ t().aboutBtn }}</app-button>
+          <app-button href="/cv-djibrila-ibrahim.pdf" variant="secondary" download="/cv-djibrila-ibrahim.pdf">
+            {{ t().aboutBtn }}
+          </app-button>
         </div>
       </div>
 

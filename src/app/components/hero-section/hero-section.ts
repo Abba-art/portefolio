@@ -23,9 +23,14 @@ import { TRANSLATIONS } from '../../i18n/translations';
   styleUrl: './hero-section.css',
 })
 export class HeroSection implements AfterViewInit, OnDestroy {
-  // --- i18n ---
+  // --- Services ---
   private readonly themeService = inject(ThemeService);
+
+  // --- i18n ---
   readonly t = computed(() => TRANSLATIONS[this.themeService.lang()].hero);
+
+  /** Réactif : true = thème sombre → image dark */
+  readonly isDark = computed(() => this.themeService.isDark());
 
   // --- Visibilité ---
   isVisible = false;

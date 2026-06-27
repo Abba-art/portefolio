@@ -165,12 +165,19 @@ h1 { font-size: 3.5rem; margin: 0.5rem 0; color: var(--text-color); }
 .image-layer {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Indispensable pour une balise <img> */
+  object-fit: cover;
   border-radius: 20px;
   position: absolute;
   top: 0;
   left: 0;
   transition: transform 0.4s ease;
+}
+
+/* Fondu lors du changement de thème (swap d'image via Angular) */
+.theme-image {
+  transition:
+    transform 0.4s ease,
+    opacity 0.35s ease;
 }
 
 .image-3d-wrapper::after {

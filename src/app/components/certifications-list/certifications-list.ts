@@ -1,5 +1,7 @@
-import { Component, ElementRef, HostListener, Inject, PLATFORM_ID, OnDestroy, Renderer2 } from '@angular/core';
+import { Component, ElementRef, HostListener, Inject, PLATFORM_ID, OnDestroy, Renderer2, inject, computed } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
+import { ThemeService } from '../../services/theme.service';
+import { TRANSLATIONS } from '../../i18n/translations';
 
 interface Certification {
   id: string;
@@ -20,6 +22,9 @@ export class CertificationsListComponent implements OnDestroy {
   isVisible = false;
   selectedCert: Certification | null = null;
   isDrawerOpen = false;
+
+  private readonly themeService = inject(ThemeService);
+  readonly t = computed(() => TRANSLATIONS[this.themeService.lang()].certifications);
 
   private isBrowser: boolean;
   private closeTimeout: any;

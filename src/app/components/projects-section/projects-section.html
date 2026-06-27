@@ -2,211 +2,125 @@
 
   <div class="sticky-container">
     <div class="background-aurora"><app-aurora-background></app-aurora-background></div>
-    <h2 class="background-title">SELECTED WORKS_</h2>
+    <h2 class="background-title">{{ t().backgroundTitle }}</h2>
 
     <div class="cards-canvas">
 
-      <!-- 01. ZEMO -->
-      <article class="project-card" #projectCard>
-        <div class="card-inner"> <!-- LE WRAPPER POUR L'ELEVATION HOVER -->
-          <div class="card-shimmer"></div>
-          <div class="card-grid">
-            <div class="project-info">
-              <div class="info-header">
-                <div class="meta-row">
-                  <span class="project-index">01.</span>
-                  <span class="role-badge">FULL-STACK</span>
-                </div>
-                <h3 class="project-title">ZEMO MOBILITY</h3>
-              </div>
-              <p class="project-desc">Intelligent urban mobility platform. Built for real-time fleet tracking, geofenced zones, and AI-driven command processing at scale.</p>
-              <div class="tech-stack">
-                <img src="https://cdn.simpleicons.org/react" alt="React" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/nextdotjs" alt="Next.js" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/nestjs" alt="NestJS" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL" class="tech-logo colored">
-              </div>
-            </div>
-            <div class="project-visual placeholder-pattern"></div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 02. N8N AUTOMATION -->
-      <article class="project-card" #projectCard>
+      @for (project of projects; track project.index; let i = $index) {
+      <article class="project-card" #projectCard [class.is-selected]="selectedIndex() === i"
+        [class.is-dimmed]="selectedIndex() !== null && selectedIndex() !== i" (click)="openProject(i, $event)"
+        [attr.aria-label]="'Voir le projet ' + project.title" role="button" tabindex="0"
+        (keydown.enter)="openProjectByKey(i)">
         <div class="card-inner">
           <div class="card-shimmer"></div>
           <div class="card-grid">
             <div class="project-info">
               <div class="info-header">
                 <div class="meta-row">
-                  <span class="project-index">02.</span>
-                  <span class="role-badge">AUTOMATION</span>
+                  <span class="project-index">{{ project.index }}.</span>
+                  <span class="role-badge">{{ t().cards[i].role }}</span>
                 </div>
-                <h3 class="project-title">N8N AI WORKFLOWS</h3>
+                <h3 class="project-title">{{ project.title }}</h3>
               </div>
-              <p class="project-desc">Autonomous content creation engine. Orchestrates LLMs to curate, summarize, and distribute technical insights across global platforms.</p>
+              <p class="project-desc">{{ t().cards[i].desc }}</p>
               <div class="tech-stack">
-                <img src="https://cdn.simpleicons.org/n8n" alt="n8n" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/openai" alt="OpenAI" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/docker" alt="Docker" class="tech-logo colored">
+                @for (tech of project.techs; track tech.alt) {
+                <img [src]="tech.src" [alt]="tech.alt" class="tech-logo colored">
+                }
               </div>
             </div>
-            <div class="project-visual placeholder-pattern"></div>
+            <div class="project-visual placeholder-pattern">
+              <span class="card-cta-hint">Click to explore →</span>
+            </div>
           </div>
         </div>
       </article>
+      }
 
-      <!-- 03. ADC PLATFORM -->
-      <article class="project-card" #projectCard>
-        <div class="card-inner">
-          <div class="card-shimmer"></div>
-          <div class="card-grid">
-            <div class="project-info">
-              <div class="info-header">
-                <div class="meta-row">
-                  <span class="project-index">03.</span>
-                  <span class="role-badge">FRONTEND</span>
-                </div>
-                <h3 class="project-title">ADC ACADEMIC</h3>
-              </div>
-              <p class="project-desc">Enterprise academic resource planner. High-performance UI designed to optimize course attribution and faculty quota tracking.</p>
-              <div class="tech-stack">
-                <img src="https://cdn.simpleicons.org/angular" alt="Angular" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/typescript" alt="TypeScript" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/tailwindcss" alt="Tailwind" class="tech-logo colored">
-              </div>
-            </div>
-            <div class="project-visual placeholder-pattern"></div>
+    </div><!-- .cards-canvas -->
+
+    <!-- =====================================================
+         PANEL DE DÉTAIL — Affiché quand un projet est sélectionné
+         ===================================================== -->
+    @if (selectedIndex() !== null) {
+    <div class="project-overlay" [class.animating-out]="isAnimatingOut" (click)="onOverlayClick($event)" role="dialog"
+      aria-modal="true" [attr.aria-label]="'Détails du projet ' + projects[selectedIndex()!].title">
+      <div class="project-detail-panel" [class.animating-out]="isAnimatingOut">
+
+        <!-- Bouton fermeture -->
+        <button class="detail-close-btn" (click)="closeProject($event)" aria-label="Fermer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+
+        <!-- En-tête du panel -->
+        <div class="detail-header">
+          <div class="detail-meta">
+            <span class="project-index">{{ projects[selectedIndex()!].index }}.</span>
+            <span class="role-badge">{{ t().cards[selectedIndex()!].role }}</span>
           </div>
+          <h2 class="detail-title">{{ projects[selectedIndex()!].title }}</h2>
         </div>
-      </article>
 
-      <!-- 04. FIN-AI -->
-      <article class="project-card" #projectCard>
-        <div class="card-inner">
-          <div class="card-shimmer"></div>
-          <div class="card-grid">
-            <div class="project-info">
-              <div class="info-header">
-                <div class="meta-row">
-                  <span class="project-index">04.</span>
-                  <span class="role-badge">FULL-STACK</span>
-                </div>
-                <h3 class="project-title">FIN-AI TRACKER</h3>
-              </div>
-              <p class="project-desc">Predictive finance dashboard utilizing ML for expenditure analysis. Provides visual insights into savings patterns and budget health.</p>
-              <div class="tech-stack">
-                <img src="https://cdn.simpleicons.org/react" alt="React" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/adonisjs" alt="AdonisJS" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/prisma" alt="Prisma" class="tech-logo colored">
-              </div>
-            </div>
-            <div class="project-visual placeholder-pattern"></div>
+        <!-- Contenu du panel -->
+        <div class="detail-body">
+
+          <div class="detail-section">
+            <span class="detail-label">// DESCRIPTION_</span>
+            <p class="detail-desc">{{ t().cards[selectedIndex()!].desc }}</p>
           </div>
-        </div>
-      </article>
 
-      <!-- 05. AUTO-POSTER BOT -->
-      <article class="project-card" #projectCard>
-        <div class="card-inner">
-          <div class="card-shimmer"></div>
-          <div class="card-grid">
-            <div class="project-info">
-              <div class="info-header">
-                <div class="meta-row">
-                  <span class="project-index">05.</span>
-                  <span class="role-badge">BACKEND</span>
-                </div>
-                <h3 class="project-title">AUTO-POSTER BOT</h3>
+          <div class="detail-section">
+            <span class="detail-label">// STACK_TECHNIQUE_</span>
+            <div class="detail-tech-stack">
+              @for (tech of projects[selectedIndex()!].techs; track tech.alt) {
+              <div class="detail-tech-item">
+                <img [src]="tech.src" [alt]="tech.alt" class="detail-tech-logo">
+                <span class="detail-tech-name">{{ tech.alt }}</span>
               </div>
-              <p class="project-desc">Robust orchestration engine for headless social media publishing. Implements autonomous workflows to maintain continuous professional visibility.</p>
-              <div class="tech-stack">
-                <img src="https://cdn.simpleicons.org/nodedotjs" alt="Node.js" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/puppeteer" alt="Puppeteer" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/hono" alt="Hono" class="tech-logo colored">
-              </div>
+              }
             </div>
-            <div class="project-visual placeholder-pattern"></div>
           </div>
-        </div>
-      </article>
 
-      <!-- 06. K8S ARCHITECTURE -->
-      <article class="project-card" #projectCard>
-        <div class="card-inner">
-          <div class="card-shimmer"></div>
-          <div class="card-grid">
-            <div class="project-info">
-              <div class="info-header">
-                <div class="meta-row">
-                  <span class="project-index">06.</span>
-                  <span class="role-badge">DEVOPS</span>
-                </div>
-                <h3 class="project-title">K8S CLUSTER</h3>
-              </div>
-              <p class="project-desc">Resilient microservices architecture. Leveraging K8s orchestration for domain isolation, high availability, and horizontal scaling.</p>
-              <div class="tech-stack">
-                <img src="https://cdn.simpleicons.org/kubernetes" alt="Kubernetes" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/docker" alt="Docker" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/redis" alt="Redis" class="tech-logo colored">
-              </div>
+          <div class="detail-section detail-metrics">
+            <div class="metric-item">
+              <span class="metric-value">2024</span>
+              <span class="metric-label">YEAR</span>
             </div>
-            <div class="project-visual placeholder-pattern"></div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 07. E-COMMERCE CORE -->
-      <article class="project-card" #projectCard>
-        <div class="card-inner">
-          <div class="card-shimmer"></div>
-          <div class="card-grid">
-            <div class="project-info">
-              <div class="info-header">
-                <div class="meta-row">
-                  <span class="project-index">07.</span>
-                  <span class="role-badge">BACKEND</span>
-                </div>
-                <h3 class="project-title">E-COM CORE</h3>
-              </div>
-              <p class="project-desc">Distributed transaction engine. Handles multi-currency payments, inventory sync, and order processing with strict ACID compliance.</p>
-              <div class="tech-stack">
-                <img src="https://cdn.simpleicons.org/nestjs" alt="NestJS" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/prisma" alt="Prisma" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/postgresql" alt="PostgreSQL" class="tech-logo colored">
-              </div>
+            <div class="metric-item">
+              <span class="metric-value">PROD</span>
+              <span class="metric-label">STATUS</span>
             </div>
-            <div class="project-visual placeholder-pattern"></div>
-          </div>
-        </div>
-      </article>
-
-      <!-- 08. PORTFOLIO ENGINE -->
-      <article class="project-card" #projectCard>
-        <div class="card-inner">
-          <div class="card-shimmer"></div>
-          <div class="card-grid">
-            <div class="project-info">
-              <div class="info-header">
-                <div class="meta-row">
-                  <span class="project-index">08.</span>
-                  <span class="role-badge">FULL-STACK</span>
-                </div>
-                <h3 class="project-title">INTERACTIVE ENGINE</h3>
-              </div>
-              <p class="project-desc">High-performance engine powering this site. Built with Angular SSR, advanced scroll-jacking and LERP math for a buttery smooth experience.</p>
-              <div class="tech-stack">
-                <img src="https://cdn.simpleicons.org/angular" alt="Angular" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/css3" alt="CSS" class="tech-logo colored">
-                <img src="https://cdn.simpleicons.org/typescript" alt="TypeScript" class="tech-logo colored">
-              </div>
+            <div class="metric-item">
+              <span class="metric-value">{{ projects[selectedIndex()!].index }}/08</span>
+              <span class="metric-label">PROJECT</span>
             </div>
-            <div class="project-visual placeholder-pattern"></div>
           </div>
-        </div>
-      </article>
 
-    </div>
-  </div>
+        </div><!-- .detail-body -->
+
+        <!-- Pied du panel avec actions -->
+        <div class="detail-footer">
+          @if (projects[selectedIndex()!].links?.live) {
+          <a [href]="projects[selectedIndex()!].links?.live" target="_blank" rel="noopener noreferrer" class="detail-action-btn primary">
+            {{ t().viewLive }}
+          </a>
+          }
+          @if (projects[selectedIndex()!].links?.github) {
+          <a [href]="projects[selectedIndex()!].links?.github" target="_blank" rel="noopener noreferrer" class="detail-action-btn" [class.primary]="!projects[selectedIndex()!].links?.live">
+            {{ t().viewGithub }}
+          </a>
+          }
+          <button class="detail-action-btn" (click)="closeProject($event)">
+            {{ t().close }}
+          </button>
+        </div>
+
+      </div><!-- .project-detail-panel -->
+    </div><!-- .project-overlay -->
+    }
+
+  </div><!-- .sticky-container -->
 </section>

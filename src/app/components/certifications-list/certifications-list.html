@@ -3,13 +3,13 @@
   <div class="certs-container">
 
     <header class="certs-header animate-title">
-      <h2 class="section-title"><span class="accent-slash">/</span> VERIFIED_CREDENTIALS</h2>
-      <p class="section-subtitle">Cryptographically verified achievements and technical validations.</p>
+      <h2 class="section-title"><span class="accent-slash">/</span> {{ t().heading.replace('/', '').trim() }}</h2>
+      <p class="section-subtitle">{{ t().subtitle }}</p>
     </header>
 
     <div class="certs-grid">
+      @for (cert of certifications; track cert.id; let i = $index) {
       <article class="cert-card"
-               *ngFor="let cert of certifications; let i = index"
                [style.transition-delay]="(i * 0.1) + 's'"
                (click)="openDetails(cert)">
 
@@ -21,23 +21,25 @@
         <div class="cert-content">
           <div class="cert-top-bar">
             <span class="cert-id">[{{ cert.id }}]</span>
-            <span class="cert-status">VALIDATED</span>
+            <span class="cert-status">{{ t().status }}</span>
           </div>
 
           <h3 class="cert-title">{{ cert.title }}</h3>
 
           <div class="cert-footer">
             <div class="cyber-barcode"></div>
-            <span class="view-details">INSPECT_DATA <span class="arrow">→</span></span>
+            <span class="view-details">{{ t().inspect }} <span class="arrow">→</span></span>
           </div>
         </div>
 
       </article>
+      }
     </div>
 
   </div>
 
-  <div class="drawer-overlay" [class.active]="isDrawerOpen" (click)="closeDetails()" *ngIf="selectedCert">
+  @if (selectedCert) {
+  <div class="drawer-overlay" [class.active]="isDrawerOpen" (click)="closeDetails()">
     <div class="drawer-panel" [class.active]="isDrawerOpen" (click)="$event.stopPropagation()">
 
       <header class="drawer-header">
@@ -61,18 +63,21 @@
         </div>
 
         <div class="status-indicator">
-          <span class="pulse-dot"></span> STATUS: ACTIVE & VERIFIED
+          <span class="pulse-dot"></span> {{ t().active }}
         </div>
 
-        <h4>// SKILLS_VALIDATED_</h4>
+        <h4>{{ t().skillsLabel }}</h4>
         <ul class="skills-list">
-          <li *ngFor="let spec of selectedCert.specifications">
+          @for (spec of selectedCert.specifications; track spec) {
+          <li>
             <span class="list-bullet">></span> {{ spec }}
           </li>
+          }
         </ul>
       </div>
 
     </div>
   </div>
+  }
 
 </section>
