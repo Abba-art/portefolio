@@ -33,8 +33,8 @@ export const TRANSLATIONS = {
         databases: 'Databases (PostgreSQL, Prisma)',
         uiux: 'UI/UX Design',
       },
-      hireMe: 'Download CV',
-      aboutBtn: 'About Me',
+      hireMe: 'Hire Me',
+      downloadCv: 'Download CV',
     },
 
     // --- Projects Section ---
@@ -151,7 +151,7 @@ export const TRANSLATIONS = {
         uiux: 'Design UI/UX',
       },
       hireMe: 'Me recruter',
-      aboutBtn: 'À propos',
+      downloadCv: 'Télécharger le CV',
     },
 
     // --- Projects Section ---

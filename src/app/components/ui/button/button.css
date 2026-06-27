@@ -18,6 +18,10 @@
     color .3s ease;
 
   isolation: isolate;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .highlight-btn:hover {

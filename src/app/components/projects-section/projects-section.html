@@ -86,7 +86,7 @@
 
           <div class="detail-section detail-metrics">
             <div class="metric-item">
-              <span class="metric-value">2024</span>
+              <span class="metric-value">2026</span>
               <span class="metric-label">YEAR</span>
             </div>
             <div class="metric-item">
@@ -104,12 +104,14 @@
         <!-- Pied du panel avec actions -->
         <div class="detail-footer">
           @if (projects[selectedIndex()!].links?.live) {
-          <a [href]="projects[selectedIndex()!].links?.live" target="_blank" rel="noopener noreferrer" class="detail-action-btn primary">
+          <a [href]="projects[selectedIndex()!].links?.live" target="_blank" rel="noopener noreferrer"
+            class="detail-action-btn primary">
             {{ t().viewLive }}
           </a>
           }
           @if (projects[selectedIndex()!].links?.github) {
-          <a [href]="projects[selectedIndex()!].links?.github" target="_blank" rel="noopener noreferrer" class="detail-action-btn" [class.primary]="!projects[selectedIndex()!].links?.live">
+          <a [href]="projects[selectedIndex()!].links?.github" target="_blank" rel="noopener noreferrer"
+            class="detail-action-btn" [class.primary]="!projects[selectedIndex()!].links?.live">
             {{ t().viewGithub }}
           </a>
           }
