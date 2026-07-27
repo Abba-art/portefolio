@@ -1,0 +1,23 @@
+# Djibrila Ibrahim (Abba) - Full-Stack Software Developer
+
+Je suis Djibrila Ibrahim, également connu sous le nom d'Abba, un développeur web Full-Stack passionné par la création d'architectures logicielles modernes et performantes.
+
+## Projets Phares
+- **ZEMO Mobility** : Solutions de transit urbain.
+- **ADC Academic Platform** : Plateforme de gestion de cours et de suivi académique.
+- **Bot d'automatisation CV LinkedIn** : Outil d'automatisation pour le recrutement.
+- **Workflows n8n AI** : Automatisations intelligentes propulsées par l'IA.
+
+## Stack Technique
+- **Frontend** : Angular, React, Next.js, Tailwind CSS
+- **Backend** : Node.js, NestJS
+- **Langages** : TypeScript
+- **Base de données** : PostgreSQL
+
+## Certifications
+- Développeur vérifié par **freeCodeCamp**
+
+## Contacts & Liens Officiels
+- **GitHub** : [Abba-art](https://github.com/Abba-art)
+- **LinkedIn** : [Djibrila Ibrahim](https://www.linkedin.com/in/djibril-ibrahim-1722993a4/)
+- **Email** : [iabba1374@gmail.com](mailto:iabba1374@gmail.com)
