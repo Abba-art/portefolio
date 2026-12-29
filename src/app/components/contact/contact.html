@@ -1,4 +1,4 @@
-<section id="contact" class="contact-wrapper" [class.is-visible]="isVisible">
+<section id="contact" class="contact-wrapper" [class.is-visible]="isVisible" aria-labelledby="contact-title">
 
   <div class="aurora-container">
     <app-aurora-background></app-aurora-background>
@@ -7,35 +7,32 @@
   <div class="contact-content">
 
     <div class="contact-info animate-left">
-      <h2 class="contact-title">
-        LET'S BUILD<br>
-        <span class="accent-text">SOMETHING.</span>
+      <h2 id="contact-title" class="contact-title">
+        {{ t().title1 }}<br>
+        <span class="accent-text">{{ t().title2 }}</span>
       </h2>
-      <p class="contact-desc">
-        Currently open to new opportunities in Full-Stack Web Development.
-        Whether you have a question, a project proposal, or just want to say hi, my inbox is always open!
-      </p>
+      <p class="contact-desc">{{ t().desc }}</p>
 
       <div class="info-grid">
         <div class="info-block">
-          <span class="info-label">// IDENTITY_</span>
-          <span class="info-value">Djibrila Ibrahim (Abba)</span>
+          <span class="info-label">{{ t().labelIdentity }}</span>
+          <span class="info-value">{{ t().identity }}</span>
         </div>
 
         <div class="info-block">
-          <span class="info-label">// ROLE_</span>
-          <span class="info-value">Full-Stack Web Developer</span>
+          <span class="info-label">{{ t().labelRole }}</span>
+          <span class="info-value">{{ t().role }}</span>
         </div>
 
         <div class="info-block">
-          <span class="info-label">// MAIL_</span>
+          <span class="info-label">{{ t().labelMail }}</span>
           <span class="info-value">
             <a href="mailto:iabba1374@gmail.com" class="mail-link">iabba1374&#64;gmail.com</a>
           </span>
         </div>
 
         <div class="info-block">
-          <span class="info-label">// SOCIALS_</span>
+          <span class="info-label">{{ t().labelSocials }}</span>
           <div class="social-links">
             <a href="https://www.linkedin.com/in/djibril-ibrahim-1722993a4" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://github.com/Abba-art" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -46,59 +43,66 @@
 
     <div class="contact-form-container animate-right">
 
-      <form class="glass-form" *ngIf="!isSuccess" (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm" novalidate>
+      @if (!isSuccess) {
+      <form class="glass-form" (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm" novalidate>
 
         <div class="form-header">
-          <h3>/ INITIATE_CONNECTION</h3>
-          <div class="barcode"></div>
+          <h3>{{ t().formHeader }}</h3>
+          <div class="barcode" aria-hidden="true"></div>
         </div>
 
         <div class="input-group" [class.has-error]="nameCtrl.invalid && nameCtrl.touched">
-          <input type="text" id="name" name="name" [(ngModel)]="formData.name" #nameCtrl="ngModel" required minlength="2" placeholder=" " autocomplete="off">
-          <label for="name">Name</label>
+          <input type="text" id="name" name="name" [(ngModel)]="formData.name" #nameCtrl="ngModel" required minlength="2" placeholder=" " autocomplete="name">
+          <label for="name">{{ t().namePlaceholder }}</label>
           <div class="input-border"></div>
-          <span class="error-msg">Name is required (min 2 chars).</span>
+          <span class="error-msg">{{ t().nameError }}</span>
         </div>
 
         <div class="input-group" [class.has-error]="emailCtrl.invalid && emailCtrl.touched">
-          <input type="email" id="email" name="email" [(ngModel)]="formData.email" #emailCtrl="ngModel" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" placeholder=" " autocomplete="off">
-          <label for="email">Email</label>
+          <input type="email" id="email" name="email" [(ngModel)]="formData.email" #emailCtrl="ngModel" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" placeholder=" " autocomplete="email">
+          <label for="email">{{ t().emailPlaceholder }}</label>
           <div class="input-border"></div>
-          <span class="error-msg">Valid email address is required.</span>
+          <span class="error-msg">{{ t().emailError }}</span>
         </div>
 
         <div class="input-group" [class.has-error]="msgCtrl.invalid && msgCtrl.touched">
           <textarea id="message" name="message" [(ngModel)]="formData.message" #msgCtrl="ngModel" required minlength="10" placeholder=" " rows="4"></textarea>
-          <label for="message">Message</label>
+          <label for="message">{{ t().messagePlaceholder }}</label>
           <div class="input-border"></div>
-          <span class="error-msg">Message cannot be empty.</span>
+          <span class="error-msg">{{ t().messageError }}</span>
         </div>
 
         <button type="submit" class="submit-btn" [disabled]="isSubmitting">
-          <span *ngIf="!isSubmitting">COMPILE_DATA</span>
-          <span *ngIf="isSubmitting" class="loading-text">ENCRYPTING_PAYLOAD...</span>
-
-          <svg *ngIf="!isSubmitting" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+          @if (!isSubmitting) {
+          <span>{{ t().submit }}</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
           </svg>
+          } @else {
+          <span class="loading-text">{{ t().submitting }}</span>
+          }
         </button>
 
       </form>
-
-      <div class="glass-form success-view" *ngIf="isSuccess">
+      } @else {
+      <div class="glass-form success-view">
         <div class="success-icon">
-          <svg viewBox="0 0 24 24" width="48" height="48" stroke="var(--bg-color)" stroke-width="2" fill="none">
+          <svg viewBox="0 0 24 24" width="48" height="48" stroke="var(--bg-color)" stroke-width="2" fill="none" aria-hidden="true">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </div>
-        <h3 class="success-title">DATA_COMPILED</h3>
+        <h3 class="success-title">{{ t().successTitle }}</h3>
         <p class="success-desc">
-          Launching your native secure mail protocol.<br>
-          <span style="opacity: 0.5; font-size: 0.85rem; display: block; margin-top: 1rem;">If the app didn't open automatically, you can <a href="mailto:iabba1374@gmail.com" style="color: var(--accent-color);">click here</a>.</span>
+          {{ t().successDesc }}<br>
+          <span style="opacity: 0.65; font-size: 0.85rem; display: block; margin-top: 1rem;">
+            {{ t().successNote }}
+            <a href="mailto:iabba1374@gmail.com" style="color: var(--accent-color);">{{ t().successLink }}</a>.
+          </span>
         </p>
-        <button class="reset-btn" (click)="resetForm()">RETURN</button>
+        <button class="reset-btn" (click)="resetForm()">{{ t().returnBtn }}</button>
       </div>
+      }
 
     </div>
   </div>

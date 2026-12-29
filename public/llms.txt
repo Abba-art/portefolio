@@ -1,21 +1,35 @@
 # Djibrila Ibrahim (Abba) - Full-Stack Software Developer
 
-Je suis Djibrila Ibrahim, également connu sous le nom d'Abba, un développeur web Full-Stack passionné par la création d'architectures logicielles modernes et performantes.
+Je suis Djibrila Ibrahim, également connu sous le nom d'Abba, développeur web Full-Stack spécialisé dans les architectures logicielles modernes, les ERP métier, les microservices temps réel et les automatisations IA.
 
 ## Projets Phares
-- **ZEMO Mobility** : Solutions de transit urbain.
-- **ADC Academic Platform** : Plateforme de gestion de cours et de suivi académique.
-- **Bot d'automatisation CV LinkedIn** : Outil d'automatisation pour le recrutement.
-- **Workflows n8n AI** : Automatisations intelligentes propulsées par l'IA.
+- **SFR-LOOP** : Centralisation et optimisation des flux de travail complexes. ERP horizontal conçu pour une société de recyclage plastique.
+- **Westson Group SA** ([westsongroup-sa.com](https://westsongroup-sa.com/)) : Portail corporate et écosystème multisectoriel pour une holding d'investissement panafricaine présente dans 15 pays.
+- **Westson BTP-Immo Ltd** ([westson-btp-immo-ltd.westsongroup-sa.com](https://westson-btp-immo-ltd.westsongroup-sa.com/)) : Plateforme web dédiée à la filiale BTP et Immobilier de Westson Group SA.
+- **Claudia Sims Design** ([claudiasimsdesign.com](https://claudiasimsdesign.com/)) : Site officiel de mode et design contemporain axé sur l'exploration des volumes et la narration visuelle.
+- **Chat & Call Microservice** : Échanges bidirectionnels ultra-faible latence. Microservice réutilisable de messagerie instantanée et d'appels VoIP basé sur une architecture Event-Driven et WebSockets.
+- **Big Data Center Academy** ([groupe-bigdatacenter.com/academy](https://groupe-bigdatacenter.com/academy)) : Plateforme académique et certifications IT (bootcamps pratiques, réseaux, développement logiciel, bases de données, cybersécurité).
+- **ZEMO Mobility** : Plateforme intelligente de mobilité urbaine, suivi de flotte temps réel et IA.
+- **n8n AI & Automations** : Workflows n8n propulsés par l'IA, bots de recrutement CV LinkedIn, publication autonome et orchestration de processus métier.
 
 ## Stack Technique
-- **Frontend** : Angular, React, Next.js, Tailwind CSS
-- **Backend** : Node.js, NestJS
-- **Langages** : TypeScript
-- **Base de données** : PostgreSQL
+- **Frontend** : Angular, React, Next.js, Tailwind CSS, TypeScript
+- **Backend & Architecture** : Node.js, NestJS, AdonisJS, HonoJS, Event-Driven, WebSockets, WebRTC, VoIP, REST APIs
+- **Bases de données & ORM** : PostgreSQL, Prisma, Redis
+- **Automatisation & IA** : n8n, OpenAI, Puppeteer, workflows autonomes
+- **DevOps** : Docker
 
-## Certifications
-- Développeur vérifié par **freeCodeCamp**
+## Certifications Vérifiées (7)
+### HP LIFE | HP Foundation
+1. **Introduction de sensibilisation à la cybersécurité** — Délivré le 2026-10-01 — N° de série : `e417da4b-611c-4c11-b347-f1088e761546`
+2. **Gestion de projet Agile** — Délivré le 2026-10-01 — N° de série : `83752d89-8e7d-40fc-8175-3f98aa9afb52`
+3. **Planification stratégique à l'ère de l'IA** — Délivré le 2026-10-01 — N° de série : `a621bb3e-6812-4cfb-b1da-f592b8fdc669`
+
+### freeCodeCamp
+4. **JavaScript Algorithms & Data Structures V8**
+5. **Front-End Development Libraries V8**
+6. **Data Visualization V8**
+7. **Legacy Responsive Web Design V8**
 
 ## Contacts & Liens Officiels
 - **GitHub** : [Abba-art](https://github.com/Abba-art)

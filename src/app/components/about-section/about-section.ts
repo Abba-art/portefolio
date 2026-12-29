@@ -36,6 +36,8 @@ export class AboutSectionComponent implements AfterViewInit, OnDestroy {
   private observer!: IntersectionObserver;
   private isBrowser: boolean;
   private animationTriggered = false;
+  private counterTimeout: ReturnType<typeof setTimeout> | null = null;
+  private counterInterval: ReturnType<typeof setInterval> | null = null;
 
   constructor(
     private el: ElementRef,
@@ -56,7 +58,7 @@ export class AboutSectionComponent implements AfterViewInit, OnDestroy {
               this.animationTriggered = true;
               this.cdr.detectChanges();
 
-              setTimeout(() => {
+              this.counterTimeout = setTimeout(() => {
                 this.animateCounter();
               }, 600);
             }
@@ -75,14 +77,15 @@ export class AboutSectionComponent implements AfterViewInit, OnDestroy {
   private animateCounter(): void {
     this.ngZone.runOutsideAngular(() => {
       let current = 0;
-      const interval = setInterval(() => {
+      this.counterInterval = setInterval(() => {
         current += 1;
         this.ngZone.run(() => {
           this.animatedYears = current;
           this.cdr.detectChanges();
         });
-        if (current >= this.targetYears) {
-          clearInterval(interval);
+        if (current >= this.targetYears && this.counterInterval !== null) {
+          clearInterval(this.counterInterval);
+          this.counterInterval = null;
         }
       }, 250);
     });
@@ -91,6 +94,14 @@ export class AboutSectionComponent implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     if (this.isBrowser && this.observer) {
       this.observer.disconnect();
+    }
+    if (this.counterTimeout !== null) {
+      clearTimeout(this.counterTimeout);
+      this.counterTimeout = null;
+    }
+    if (this.counterInterval !== null) {
+      clearInterval(this.counterInterval);
+      this.counterInterval = null;
     }
   }
 }

@@ -1,33 +1,66 @@
-<section id="certs-list" class="certs-wrapper" [class.is-visible]="isVisible" [class.modal-active]="selectedCert">
+<section id="certs-list" class="certs-wrapper" [class.is-visible]="isVisible" [class.modal-active]="selectedCert" aria-labelledby="certs-heading">
 
   <div class="certs-container">
 
     <header class="certs-header animate-title">
-      <h2 class="section-title"><span class="accent-slash">/</span> {{ t().heading.replace('/', '').trim() }}</h2>
+      <h2 id="certs-heading" class="section-title">
+        <span class="accent-slash" aria-hidden="true">/</span> {{ t().heading.replace('/', '').trim() }}
+      </h2>
       <p class="section-subtitle">{{ t().subtitle }}</p>
     </header>
 
-    <div class="certs-grid">
+    <div class="certs-grid" itemscope itemtype="https://schema.org/ItemList">
       @for (cert of certifications; track cert.id; let i = $index) {
-      <article class="cert-card"
-               [style.transition-delay]="(i * 0.1) + 's'"
-               (click)="openDetails(cert)">
+      <article
+        class="cert-card"
+        [style.transition-delay]="(i * 0.08) + 's'"
+        (click)="openDetails(cert)"
+        (keydown.enter)="openDetails(cert)"
+        role="button"
+        tabindex="0"
+        [attr.aria-label]="cert.title[lang()] + ' - ' + cert.issuer"
+        itemprop="itemListElement"
+        itemscope
+        itemtype="https://schema.org/EducationalOccupationalCredential"
+      >
+        <meta itemprop="credentialCategory" content="certificate">
+        <meta itemprop="url" [content]="'https://djibrila-ibrahim.com' + cert.imageUrl">
+        @if (cert.date) {
+        <meta itemprop="dateCreated" [content]="cert.date">
+        }
+        @if (cert.credentialId) {
+        <meta itemprop="identifier" [content]="cert.credentialId">
+        }
 
         <div class="cert-image-wrapper">
-          <div class="image-overlay"></div>
-          <img [src]="cert.imageUrl" [alt]="cert.title" class="cert-image" loading="lazy">
+          <div class="image-overlay" aria-hidden="true"></div>
+          <img
+            [src]="cert.imageUrl"
+            [alt]="cert.altText[lang()]"
+            [title]="cert.title[lang()] + ' (' + cert.issuer + ')'"
+            class="cert-image"
+            loading="lazy"
+            itemprop="image"
+          >
         </div>
 
         <div class="cert-content">
           <div class="cert-top-bar">
             <span class="cert-id">[{{ cert.id }}]</span>
+            <span class="cert-issuer" itemprop="recognizedBy" itemscope itemtype="https://schema.org/Organization">
+              <span itemprop="name">{{ cert.issuer }}</span>
+            </span>
             <span class="cert-status">{{ t().status }}</span>
           </div>
 
-          <h3 class="cert-title">{{ cert.title }}</h3>
+          <h3 class="cert-title" itemprop="name">{{ cert.title[lang()] }}</h3>
+
+          @if (cert.date) {
+          <p class="cert-date">{{ t().issuedLabel }}: {{ cert.date }}</p>
+          }
 
           <div class="cert-footer">
-            <div class="cyber-barcode"></div>
+            <div class="cyber-barcode" aria-hidden="true"></div>
             <span class="view-details">{{ t().inspect }} <span class="arrow">→</span></span>
           </div>
         </div>
@@ -39,18 +72,24 @@
   </div>
 
   @if (selectedCert) {
-  <div class="drawer-overlay" [class.active]="isDrawerOpen" (click)="closeDetails()">
+  <div class="drawer-overlay" [class.active]="isDrawerOpen" (click)="closeDetails()" role="dialog" aria-modal="true" [attr.aria-label]="selectedCert.title[lang()]">
     <div class="drawer-panel" [class.active]="isDrawerOpen" (click)="$event.stopPropagation()">
 
       <header class="drawer-header">
         <div class="drawer-meta">
           <span class="drawer-id">ID // {{ selectedCert.id }}</span>
           <span class="drawer-issuer">AUTH // {{ selectedCert.issuer }}</span>
+          @if (selectedCert.date) {
+          <span class="drawer-date">{{ t().issuedLabel }} // {{ selectedCert.date }}</span>
+          }
+          @if (selectedCert.credentialId) {
+          <span class="drawer-serial">{{ t().serialLabel }} // {{ selectedCert.credentialId }}</span>
+          }
         </div>
-        <h2>{{ selectedCert.title }}</h2>
+        <h2>{{ selectedCert.title[lang()] }}</h2>
 
-        <button class="close-btn" (click)="closeDetails()" aria-label="Fermer">
-          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
+        <button class="close-btn" (click)="closeDetails()" [attr.aria-label]="t().closeLabel">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -59,18 +98,18 @@
 
       <div class="drawer-body">
         <div class="drawer-image-preview">
-            <img [src]="selectedCert.imageUrl" [alt]="selectedCert.title">
+          <img [src]="selectedCert.imageUrl" [alt]="selectedCert.altText[lang()]" loading="eager" decoding="async">
         </div>
 
         <div class="status-indicator">
-          <span class="pulse-dot"></span> {{ t().active }}
+          <span class="pulse-dot" aria-hidden="true"></span> {{ t().active }}
         </div>
 
         <h4>{{ t().skillsLabel }}</h4>
         <ul class="skills-list">
-          @for (spec of selectedCert.specifications; track spec) {
+          @for (spec of selectedCert.specifications[lang()]; track spec) {
           <li>
-            <span class="list-bullet">></span> {{ spec }}
+            <span class="list-bullet" aria-hidden="true">></span> {{ spec }}
           </li>
           }
         </ul>

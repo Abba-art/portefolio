@@ -1,24 +1,31 @@
 import { Component, signal, OnInit, Inject, Renderer2 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { Meta, Title } from '@angular/platform-browser';
-import { RouterOutlet } from '@angular/router';
-import { HeroSection } from "./components/hero-section/hero-section";
-import { NavbarComponent } from "./components/navbar/navbar";
-import { AboutSectionComponent } from "./components/about-section/about-section";
+import { Meta, MetaDefinition, Title } from '@angular/platform-browser';
+import { HeroSection } from './components/hero-section/hero-section';
+import { NavbarComponent } from './components/navbar/navbar';
+import { AboutSectionComponent } from './components/about-section/about-section';
 import { ProjectsSectionComponent } from './components/projects-section/projects-section';
-import { CertificationsListComponent } from "./components/certifications-list/certifications-list";
+import { CertificationsListComponent, CERTIFICATIONS_DATA } from './components/certifications-list/certifications-list';
 import { CertificationsIntroComponent } from './components/certifications-intro/certifications-intro';
-import { AuroraBackgroundComponent } from "./components/aurora-background/aurora-background";
-import { ContactComponent } from "./components/contact/contact";
+import { ContactComponent } from './components/contact/contact';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   templateUrl: './app.html',
   styleUrl: './app.css',
-  imports: [HeroSection, NavbarComponent, AboutSectionComponent, ProjectsSectionComponent, CertificationsIntroComponent, CertificationsListComponent, ContactComponent],
+  imports: [
+    HeroSection,
+    NavbarComponent,
+    AboutSectionComponent,
+    ProjectsSectionComponent,
+    CertificationsIntroComponent,
+    CertificationsListComponent,
+    ContactComponent,
+  ],
 })
 export class App implements OnInit {
-  protected readonly title = signal('Abba portefolio web developer');
+  protected readonly title = signal('Djibrila Ibrahim (Abba) | Full-Stack Software Developer');
 
   constructor(
     private titleService: Title,
@@ -28,55 +35,93 @@ export class App implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // 5. Titre dynamique & Meta tags
-    this.titleService.setTitle('Djibrila Ibrahim (Abba) | Full-Stack Software Developer');
+    const pageTitle = 'Djibrila Ibrahim (Abba) | Full-Stack Software Developer';
+    const description =
+      'Portfolio de Djibrila Ibrahim (Abba) : SFR-LOOP (ERP recyclage plastique), Westson Group SA, Westson BTP-Immo, Claudia Sims Design, Chat & Call Microservice (WebSockets/VoIP), Big Data Center Academy, ZEMO Mobility, automatisations n8n IA et 7 certifications vérifiées (HP LIFE & freeCodeCamp).';
+    const imageUrl = 'https://djibrila-ibrahim.com/img/me-dark.png';
+    const siteUrl = 'https://djibrila-ibrahim.com/';
 
-    // 2. Open Graph & Twitter Cards
-    this.metaService.addTags([
-      { name: 'description', content: 'Portfolio interactif de Djibrila Ibrahim : Projets Full-Stack (ZEMO Mobility, ADC Academic, Automatisation), certifications et architecture logicielle.' },
-      { property: 'og:title', content: 'Djibrila Ibrahim (Abba) | Full-Stack Software Developer' },
-      { property: 'og:description', content: 'Portfolio interactif de Djibrila Ibrahim : Projets Full-Stack (ZEMO Mobility, ADC Academic, Automatisation), certifications et architecture logicielle.' },
-      { property: 'og:image', content: 'https://djibrila-ibrahim.com/assets/img/abba-avatar.png' },
-      { property: 'og:url', content: 'https://djibrila-ibrahim.com' },
+    this.titleService.setTitle(pageTitle);
+
+    const tags: MetaDefinition[] = [
+      { name: 'description', content: description },
+      { property: 'og:title', content: pageTitle },
+      { property: 'og:description', content: description },
+      { property: 'og:image', content: imageUrl },
+      { property: 'og:url', content: siteUrl },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'Djibrila Ibrahim (Abba) | Full-Stack Software Developer' },
-      { name: 'twitter:description', content: 'Portfolio interactif de Djibrila Ibrahim : Projets Full-Stack (ZEMO Mobility, ADC Academic, Automatisation), certifications et architecture logicielle.' },
-      { name: 'twitter:image', content: 'https://djibrila-ibrahim.com/assets/img/abba-avatar.png' }
-    ]);
+      { name: 'twitter:title', content: pageTitle },
+      { name: 'twitter:description', content: description },
+      { name: 'twitter:image', content: imageUrl },
+    ];
 
-    // 4. Données structurées (Schema.org JSON-LD)
+    for (const tag of tags) {
+      this.metaService.updateTag(tag);
+    }
+
+    // Avoid duplicating JSON-LD during SSR hydration
+    if (this.document.getElementById('portfolio-jsonld')) return;
+
     const script = this.renderer.createElement('script');
+    script.id = 'portfolio-jsonld';
     script.type = 'application/ld+json';
     script.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Djibrila Ibrahim",
-      "alternateName": "Abba",
-      "jobTitle": "Full-Stack Software Developer",
-      "url": "https://djibrila-ibrahim.com",
-      "image": "https://djibrila-ibrahim.com/assets/img/abba-avatar.png",
-      "sameAs": [
-        "https://github.com/Abba-art",
-        "https://www.linkedin.com/in/djibril-ibrahim-1722993a4/"
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Djibrila Ibrahim',
+      alternateName: 'Abba',
+      jobTitle: 'Full-Stack Software Developer',
+      url: siteUrl,
+      image: imageUrl,
+      email: 'mailto:iabba1374@gmail.com',
+      sameAs: [
+        'https://github.com/Abba-art',
+        'https://www.linkedin.com/in/djibril-ibrahim-1722993a4/',
+        'https://westsongroup-sa.com/',
+        'https://westson-btp-immo-ltd.westsongroup-sa.com/',
+        'https://claudiasimsdesign.com/',
+        'https://groupe-bigdatacenter.com/academy',
       ],
-      "knowsAbout": [
-        "Angular", "React", "Next.js", "Node.js", "NestJS", "TypeScript", "PostgreSQL", "Tailwind CSS", "n8n", "AI Workflows"
+      knowsAbout: [
+        'Angular',
+        'React',
+        'Next.js',
+        'Node.js',
+        'NestJS',
+        'TypeScript',
+        'PostgreSQL',
+        'Prisma',
+        'Tailwind CSS',
+        'ERP Systems',
+        'Event-Driven Architecture',
+        'WebSockets',
+        'VoIP',
+        'WebRTC',
+        'n8n',
+        'AI Automation',
+        'Cybersecurity Awareness',
+        'Agile Project Management',
+        'Scrum',
       ],
-      "worksFor": [
-        {
-          "@type": "Project",
-          "name": "ZEMO Mobility"
+      alumniOf: [
+        { '@type': 'EducationalOrganization', name: 'freeCodeCamp' },
+        { '@type': 'EducationalOrganization', name: 'HP LIFE | HP Foundation' },
+      ],
+      hasCredential: CERTIFICATIONS_DATA.map((cert) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: cert.title.fr,
+        alternateName: cert.title.en,
+        credentialCategory: 'certificate',
+        image: `https://djibrila-ibrahim.com${cert.imageUrl}`,
+        url: `https://djibrila-ibrahim.com${cert.imageUrl}`,
+        ...(cert.date ? { dateCreated: cert.date } : {}),
+        ...(cert.credentialId ? { identifier: cert.credentialId } : {}),
+        recognizedBy: {
+          '@type': 'Organization',
+          name: cert.issuer,
         },
-        {
-          "@type": "Project",
-          "name": "ADC Academic Platform"
-        }
-      ],
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "freeCodeCamp"
-      }
+      })),
     });
     this.renderer.appendChild(this.document.head, script);
   }

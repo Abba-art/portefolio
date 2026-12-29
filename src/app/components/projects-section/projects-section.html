@@ -29,8 +29,19 @@
                 }
               </div>
             </div>
-            <div class="project-visual placeholder-pattern">
-              <span class="card-cta-hint">Click to explore →</span>
+            <div class="project-visual">
+              <img
+                [src]="project.previewImage"
+                [alt]="project.previewAlt"
+                class="project-preview-img"
+                loading="lazy"
+              >
+              <div class="visual-overlay" aria-hidden="true"></div>
+              <div class="visual-corner-tag" aria-hidden="true">
+                <span class="visual-dot"></span>
+                <span>PREVIEW // {{ project.index }}</span>
+              </div>
+              <span class="card-cta-hint">{{ t().exploreHint }}</span>
             </div>
           </div>
         </div>
@@ -67,13 +78,22 @@
         <!-- Contenu du panel -->
         <div class="detail-body">
 
+          <div class="detail-preview-frame">
+            <img
+              [src]="projects[selectedIndex()!].previewImage"
+              [alt]="projects[selectedIndex()!].previewAlt"
+              class="detail-preview-img"
+            >
+            <div class="detail-preview-scrim" aria-hidden="true"></div>
+          </div>
+
           <div class="detail-section">
-            <span class="detail-label">// DESCRIPTION_</span>
+            <span class="detail-label">{{ t().descriptionLabel }}</span>
             <p class="detail-desc">{{ t().cards[selectedIndex()!].desc }}</p>
           </div>
 
           <div class="detail-section">
-            <span class="detail-label">// STACK_TECHNIQUE_</span>
+            <span class="detail-label">{{ t().stackLabel }}</span>
             <div class="detail-tech-stack">
               @for (tech of projects[selectedIndex()!].techs; track tech.alt) {
               <div class="detail-tech-item">
@@ -87,15 +107,15 @@
           <div class="detail-section detail-metrics">
             <div class="metric-item">
               <span class="metric-value">2026</span>
-              <span class="metric-label">YEAR</span>
+              <span class="metric-label">{{ t().yearLabel }}</span>
             </div>
             <div class="metric-item">
               <span class="metric-value">PROD</span>
-              <span class="metric-label">STATUS</span>
+              <span class="metric-label">{{ t().statusLabel }}</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value">{{ projects[selectedIndex()!].index }}/08</span>
-              <span class="metric-label">PROJECT</span>
+              <span class="metric-value">{{ projects[selectedIndex()!].index }}/{{ totalProjectsLabel }}</span>
+              <span class="metric-label">{{ t().projectLabel }}</span>
             </div>
           </div>
 
@@ -109,9 +129,18 @@
             {{ t().viewLive }}
           </a>
           }
+          @if (projects[selectedIndex()!].private) {
+          <span class="detail-action-btn private-badge" aria-label="Projet privé interne">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            {{ t().privateBadge }}
+          </span>
+          }
           @if (projects[selectedIndex()!].links?.github) {
           <a [href]="projects[selectedIndex()!].links?.github" target="_blank" rel="noopener noreferrer"
-            class="detail-action-btn" [class.primary]="!projects[selectedIndex()!].links?.live">
+            class="detail-action-btn" [class.primary]="!projects[selectedIndex()!].links?.live && !projects[selectedIndex()!].private">
             {{ t().viewGithub }}
           </a>
           }

@@ -42,51 +42,61 @@ export const TRANSLATIONS = {
       backgroundTitle: 'SELECTED WORKS_',
       cards: [
         {
+          desc: 'Centralization and optimization of complex workflows. Horizontal ERP engineered for a plastic recycling company, unifying operations, inventory, and traceability.',
+          role: 'ERP / FULL-STACK',
+        },
+        {
+          desc: 'Corporate platform and multi-sector ecosystem for a pan-African investment holding operating across 15 countries with strict ESG governance.',
+          role: 'FULL-STACK',
+        },
+        {
+          desc: 'Dedicated web platform for the construction and real-estate subsidiary of Westson Group SA, showcasing structural projects and services.',
+          role: 'FULL-STACK',
+        },
+        {
+          desc: 'Official fashion and design showcase centered on structural volume exploration, refined editorial layouts, and immersive visual storytelling.',
+          role: 'FRONTEND / UI',
+        },
+        {
+          desc: 'Ultra-low latency bidirectional exchanges. Reusable instant messaging and VoIP calling microservice built on Event-Driven architecture and WebSockets.',
+          role: 'MICROSERVICE',
+        },
+        {
+          desc: 'IT academy and certification platform offering practical bootcamps and specialized training in networking, software development, databases, and cybersecurity.',
+          role: 'EDTECH / FULL-STACK',
+        },
+        {
           desc: 'Intelligent urban mobility platform. Built for real-time fleet tracking, geofenced zones, and AI-driven command processing at scale.',
           role: 'FULL-STACK',
         },
         {
-          desc: 'Autonomous content creation engine. Orchestrates LLMs to curate, summarize, and distribute technical insights across global platforms.',
-          role: 'AUTOMATION',
-        },
-        {
-          desc: 'Enterprise academic resource planner. High-performance UI designed to optimize course attribution and faculty quota tracking.',
-          role: 'FRONTEND',
-        },
-        {
-          desc: 'Predictive finance dashboard utilizing ML for expenditure analysis. Provides visual insights into savings patterns and budget health.',
-          role: 'FULL-STACK',
-        },
-        {
-          desc: 'Robust orchestration engine for headless social media publishing. Implements autonomous workflows to maintain continuous professional visibility.',
-          role: 'BACKEND',
-        },
-        {
-          desc: 'Resilient microservices architecture. Leveraging K8s orchestration for domain isolation, high availability, and horizontal scaling.',
-          role: 'DEVOPS',
-        },
-        {
-          desc: 'Distributed transaction engine. Handles multi-currency payments, inventory sync, and order processing with strict ACID compliance.',
-          role: 'BACKEND',
-        },
-        {
-          desc: 'High-performance engine powering this site. Built with Angular SSR, advanced scroll-jacking and LERP math for a buttery smooth experience.',
-          role: 'FULL-STACK',
+          desc: 'AI-powered automation suite: n8n workflows, LinkedIn CV recruitment bots, autonomous social publishing pipelines, and custom business process orchestration.',
+          role: 'AUTOMATION & AI',
         },
       ],
       viewLive: 'VIEW LIVE SITE ↗',
       viewGithub: 'GITHUB SOURCE ↗',
+      privateBadge: 'PRIVATE // INTERNAL',
       close: '← BACK TO LIST',
+      exploreHint: 'Click to explore →',
+      descriptionLabel: '// DESCRIPTION_',
+      stackLabel: '// TECH_STACK_',
+      yearLabel: 'YEAR',
+      statusLabel: 'STATUS',
+      projectLabel: 'PROJECT',
     },
 
     // --- Certifications ---
     certifications: {
       heading: '/ VERIFIED_CREDENTIALS',
-      subtitle: 'Cryptographically verified achievements and technical validations.',
+      subtitle: 'Verified achievements and technical validations across software engineering, cybersecurity, Agile, and AI.',
       status: 'VALIDATED',
       inspect: 'INSPECT_DATA',
       active: 'STATUS: ACTIVE & VERIFIED',
       skillsLabel: '// SKILLS_VALIDATED_',
+      issuedLabel: 'ISSUED',
+      serialLabel: 'SERIAL',
+      closeLabel: 'Close',
     },
 
     // --- Contact ---
@@ -159,51 +169,61 @@ export const TRANSLATIONS = {
       backgroundTitle: 'TRAVAUX SÉLECTIONNÉS_',
       cards: [
         {
-          desc: "Plateforme intelligente de mobilité urbaine. Conçue pour le suivi de flotte en temps réel, les zones géodelimitées et le traitement de commandes par IA à grande échelle.",
+          desc: "Centralisation et optimisation des flux de travail complexes. ERP horizontal conçu pour une société de recyclage plastique, unifiant opérations, stocks et traçabilité.",
+          role: 'ERP / FULL-STACK',
+        },
+        {
+          desc: "Portail corporate et écosystème multisectoriel pour une holding d'investissement panafricaine présente dans 15 pays avec des critères ESG stricts.",
           role: 'FULL-STACK',
         },
         {
-          desc: "Moteur autonome de création de contenu. Orchestre des LLMs pour sélectionner, résumer et distribuer des informations techniques sur des plateformes mondiales.",
-          role: 'AUTOMATISATION',
-        },
-        {
-          desc: "Planificateur académique d'entreprise. Interface haute performance conçue pour optimiser l'attribution des cours et le suivi des quotas du corps enseignant.",
-          role: 'FRONTEND',
-        },
-        {
-          desc: "Dashboard financier prédictif utilisant le ML pour l'analyse des dépenses. Fournit des insights visuels sur les habitudes d'épargne et la santé budgétaire.",
+          desc: "Plateforme web dédiée à la filiale BTP et Immobilier de Westson Group SA, présentant les réalisations structurantes et l'offre de services.",
           role: 'FULL-STACK',
         },
         {
-          desc: "Moteur d'orchestration robuste pour la publication autonome sur les réseaux sociaux. Implémente des workflows autonomes pour maintenir une visibilité professionnelle continue.",
-          role: 'BACKEND',
+          desc: "Site officiel de mode et design contemporain axé sur l'exploration des volumes structurels, une direction éditoriale soignée et une narration visuelle immersive.",
+          role: 'FRONTEND / UI',
         },
         {
-          desc: "Architecture microservices résiliente. Exploitation de l'orchestration K8s pour l'isolation des domaines, la haute disponibilité et la mise à l'échelle horizontale.",
-          role: 'DEVOPS',
+          desc: "Échanges bidirectionnels ultra-faible latence. Microservice réutilisable de messagerie instantanée et d'appels VoIP basé sur une architecture Event-Driven et WebSockets.",
+          role: 'MICROSERVICE',
         },
         {
-          desc: "Moteur de transactions distribué. Gère les paiements multi-devises, la synchronisation des stocks et le traitement des commandes avec conformité ACID stricte.",
-          role: 'BACKEND',
+          desc: "Plateforme académique et certifications IT proposant bootcamps pratiques et formations en réseaux, développement logiciel, bases de données et cybersécurité.",
+          role: 'EDTECH / FULL-STACK',
         },
         {
-          desc: "Moteur haute performance propulsant ce site. Construit avec Angular SSR, scroll-jacking avancé et mathématiques LERP pour une expérience ultra-fluide.",
+          desc: "Plateforme intelligente de mobilité urbaine. Conçue pour le suivi de flotte en temps réel, les zones géodélimitées et le traitement de commandes par IA à grande échelle.",
           role: 'FULL-STACK',
+        },
+        {
+          desc: "Suite d'automatisations IA : workflows n8n intelligents, bots de recrutement CV LinkedIn, publication autonome et orchestration de processus métier.",
+          role: 'AUTOMATISATION & IA',
         },
       ],
       viewLive: 'VOIR LE SITE ↗',
       viewGithub: 'CODE SOURCE ↗',
+      privateBadge: 'PRIVÉ // INTERNE',
       close: '← RETOUR AU CLASSEMENT',
+      exploreHint: 'Cliquer pour explorer →',
+      descriptionLabel: '// DESCRIPTION_',
+      stackLabel: '// STACK_TECHNIQUE_',
+      yearLabel: 'ANNÉE',
+      statusLabel: 'STATUT',
+      projectLabel: 'PROJET',
     },
 
     // --- Certifications ---
     certifications: {
       heading: '/ CERTIFICATIONS_VÉRIFIÉES',
-      subtitle: 'Réalisations vérifiées de manière cryptographique et validations techniques.',
+      subtitle: 'Certifications vérifiées et validations techniques en génie logiciel, cybersécurité, Agile et IA.',
       status: 'VALIDÉ',
       inspect: 'INSPECTER',
       active: 'STATUT: ACTIF & VÉRIFIÉ',
       skillsLabel: '// COMPÉTENCES_VALIDÉES_',
+      issuedLabel: 'DÉLIVRÉ LE',
+      serialLabel: 'N° DE SÉRIE',
+      closeLabel: 'Fermer',
     },
 
     // --- Contact ---

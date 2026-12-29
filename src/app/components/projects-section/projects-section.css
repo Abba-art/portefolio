@@ -75,9 +75,8 @@
 
   transition:
     border-color 0.4s ease,
-    opacity 0.4s ease,
-    filter 0.4s ease,
-    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity 0.25s ease,
+    filter 0.4s ease;
 }
 
 .project-card:hover {
@@ -236,29 +235,120 @@
 }
 
 /* =========================================================
-   VISUEL DROIT
+   VISUEL DROIT (Aperçu projet design d'enfer)
    ========================================================= */
 .project-visual {
   width: 100%;
   height: 100%;
   position: relative;
   overflow: hidden;
+  background-color: #0c0c0c;
 }
 
-.placeholder-pattern {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 10px,
-    var(--text-color) 10px,
-    var(--text-color) 11px
-  );
-  opacity: 0.05;
-  transition: opacity 0.4s ease;
+.project-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: grayscale(40%) contrast(1.08) brightness(0.88);
+  transform: scale(1.02);
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.55s ease;
 }
 
-.project-card:hover .placeholder-pattern {
-  opacity: 0.15;
+.project-card:hover .project-preview-img {
+  transform: scale(1.1);
+  filter: grayscale(0%) contrast(1.12) brightness(1);
+}
+
+.visual-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(12, 12, 12, 0.55) 0%, rgba(12, 12, 12, 0.1) 50%, rgba(255, 94, 0, 0.16) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.project-card:hover .visual-overlay {
+  opacity: 0.55;
+}
+
+.visual-corner-tag {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  background: rgba(12, 12, 12, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+  z-index: 3;
+  transition: border-color 0.35s ease, background 0.35s ease;
+}
+
+.project-card:hover .visual-corner-tag {
+  border-color: var(--accent-color);
+  background: rgba(12, 12, 12, 0.9);
+}
+
+.visual-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-color);
+}
+
+.project-card:hover .card-cta-hint {
+  background: rgba(12, 12, 12, 0.85);
+  border: 1px solid var(--accent-color);
+  padding: 0.4rem 0.75rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 3;
+}
+
+/* Aperçu dans le panel de détail */
+.detail-preview-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 94, 0, 0.35);
+  background: #0c0c0c;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.detail-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-preview-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 12, 12, 0.45), transparent 50%);
+  pointer-events: none;
 }
 
 /* =========================================================
@@ -530,6 +620,15 @@
   color: var(--accent-color);
 }
 
+.detail-action-btn.private-badge {
+  gap: 0.5rem;
+  border-color: rgba(255, 94, 0, 0.5);
+  color: var(--accent-color);
+  background: rgba(255, 94, 0, 0.08);
+  cursor: default;
+  pointer-events: none;
+}
+
 /* =========================================================
    RESPONSIVE
    ========================================================= */
@@ -543,6 +642,10 @@
   .card-grid {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
+  }
+
+  .project-visual {
+    min-height: 180px;
   }
 
   .project-info {

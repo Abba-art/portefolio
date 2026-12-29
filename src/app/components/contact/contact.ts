@@ -1,48 +1,79 @@
-import { Component, ElementRef, HostListener, Inject, PLATFORM_ID, OnDestroy } from '@angular/core';
-import { isPlatformBrowser, CommonModule } from '@angular/common';
+import {
+  Component,
+  ElementRef,
+  AfterViewInit,
+  Inject,
+  PLATFORM_ID,
+  OnDestroy,
+  ChangeDetectorRef,
+  inject,
+  computed,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { AuroraBackgroundComponent } from "../aurora-background/aurora-background";
+import { AuroraBackgroundComponent } from '../aurora-background/aurora-background';
+import { ThemeService } from '../../services/theme.service';
+import { TRANSLATIONS } from '../../i18n/translations';
 
 @Component({
   selector: 'app-contact-section',
   standalone: true,
-  imports: [CommonModule, FormsModule, AuroraBackgroundComponent],
+  imports: [FormsModule, AuroraBackgroundComponent],
   templateUrl: './contact.html',
-  styleUrl: './contact.css'
+  styleUrl: './contact.css',
 })
-export class ContactComponent implements OnDestroy {
+export class ContactComponent implements AfterViewInit, OnDestroy {
   isVisible = false;
-  private isBrowser: boolean;
+  isSubmitting = false;
+  isSuccess = false;
 
   formData = {
     name: '',
     email: '',
-    message: ''
+    message: '',
   };
 
-  isSubmitting = false;
-  isSuccess = false;
+  private readonly themeService = inject(ThemeService);
+  readonly t = computed(() => TRANSLATIONS[this.themeService.lang()].contact);
+
+  private isBrowser: boolean;
+  private observer: IntersectionObserver | null = null;
+  private submitTimeout: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
-    private el: ElementRef,
+    private el: ElementRef<HTMLElement>,
+    private cdr: ChangeDetectorRef,
     @Inject(PLATFORM_ID) platformId: Object
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
   }
 
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
-    if (!this.isBrowser || this.isVisible) return;
-    const rect = this.el.nativeElement.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.75) {
+  ngAfterViewInit(): void {
+    if (!this.isBrowser) {
+      this.isVisible = true;
+      return;
+    }
+
+    if ('IntersectionObserver' in window) {
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            this.isVisible = true;
+            this.observer?.disconnect();
+            this.cdr.detectChanges();
+          }
+        },
+        { threshold: 0.15 }
+      );
+      this.observer.observe(this.el.nativeElement);
+    } else {
       this.isVisible = true;
     }
   }
 
-  onSubmit(form: NgForm) {
-    // 1. VÉRIFICATION STRICTE : Si invalide, on marque tout en rouge
+  onSubmit(form: NgForm): void {
     if (form.invalid) {
-      Object.values(form.controls).forEach(control => {
+      Object.values(form.controls).forEach((control) => {
         control.markAsTouched();
       });
       return;
@@ -50,35 +81,43 @@ export class ContactComponent implements OnDestroy {
 
     this.isSubmitting = true;
 
-    // 2. COMPILATION DES DONNÉES
-    // On encode le texte pour que les espaces et retours à la ligne soient acceptés par l'URL
     const emailTo = 'iabba1374@gmail.com';
     const subject = encodeURIComponent(`Nouvelle connexion de ${this.formData.name} depuis le Portfolio`);
     const body = encodeURIComponent(
-
       `Identité : ${this.formData.name}\n` +
-      `Contact : ${this.formData.email}\n\n` +
-      `Message :\n${this.formData.message}\n\n`
+        `Contact : ${this.formData.email}\n\n` +
+        `Message :\n${this.formData.message}\n\n`
     );
 
-    // 3. SIMULATION UX : Petit temps de "calcul" pour l'effet Tech
-    setTimeout(() => {
+    if (this.submitTimeout !== null) {
+      clearTimeout(this.submitTimeout);
+    }
+
+    this.submitTimeout = setTimeout(() => {
       this.isSubmitting = false;
       this.isSuccess = true;
+      this.submitTimeout = null;
 
-      // 4. REDIRECTION VERS L'APPLICATION MAIL NATIVE
       if (this.isBrowser) {
         window.location.href = `mailto:${emailTo}?subject=${subject}&body=${body}`;
       }
 
-      // On nettoie le formulaire en arrière-plan
       form.resetForm();
-    }, 1500);
+      this.cdr.detectChanges();
+    }, 900);
   }
 
-  resetForm() {
+  resetForm(): void {
     this.isSuccess = false;
   }
 
-  ngOnDestroy() {}
+  ngOnDestroy(): void {
+    if (this.isBrowser) {
+      this.observer?.disconnect();
+    }
+    if (this.submitTimeout !== null) {
+      clearTimeout(this.submitTimeout);
+      this.submitTimeout = null;
+    }
+  }
 }

@@ -22,6 +22,9 @@ import { TRANSLATIONS } from '../../i18n/translations';
 export interface Project {
   index: string;
   title: string;
+  previewImage: string;
+  previewAlt: string;
+  private?: boolean;
   techs: { src: string; alt: string }[];
   links?: { github?: string; live?: string };
 }
@@ -29,7 +32,83 @@ export interface Project {
 const PROJECTS_DATA: Project[] = [
   {
     index: '01',
+    title: 'SFR-LOOP',
+    private: true,
+    previewImage: '/projects/sfr-loop.jpg',
+    previewAlt: 'Aperçu interface ERP horizontal SFR-LOOP pour recyclage plastique',
+    techs: [
+      { src: 'https://cdn.simpleicons.org/angular', alt: 'Angular' },
+      { src: 'https://cdn.simpleicons.org/nestjs', alt: 'NestJS' },
+      { src: 'https://cdn.simpleicons.org/postgresql', alt: 'PostgreSQL' },
+      { src: 'https://cdn.simpleicons.org/docker', alt: 'Docker' },
+    ],
+  },
+  {
+    index: '02',
+    title: 'WESTSON GROUP SA',
+    previewImage: '/projects/westson-group.png',
+    previewAlt: 'Aperçu plateforme corporate Westson Group SA',
+    techs: [
+      { src: 'https://cdn.simpleicons.org/angular', alt: 'Angular' },
+      { src: 'https://cdn.simpleicons.org/typescript', alt: 'TypeScript' },
+      { src: 'https://cdn.simpleicons.org/tailwindcss', alt: 'Tailwind CSS' },
+    ],
+    links: { live: 'https://westsongroup-sa.com/' }
+  },
+  {
+    index: '03',
+    title: 'WESTSON BTP-IMMO',
+    previewImage: '/projects/westson-btp-immo.png',
+    previewAlt: 'Aperçu plateforme web Westson BTP-Immo Ltd',
+    techs: [
+      { src: 'https://cdn.simpleicons.org/angular', alt: 'Angular' },
+      { src: 'https://cdn.simpleicons.org/typescript', alt: 'TypeScript' },
+      { src: 'https://cdn.simpleicons.org/tailwindcss', alt: 'Tailwind CSS' },
+    ],
+    links: { live: 'https://westson-btp-immo-ltd.westsongroup-sa.com/' }
+  },
+  {
+    index: '04',
+    title: 'CLAUDIA SIMS DESIGN',
+    previewImage: '/projects/claudia-sims-design.png',
+    previewAlt: 'Aperçu site éditorial Claudia Sims Design',
+    techs: [
+      { src: 'https://cdn.simpleicons.org/nextdotjs', alt: 'Next.js' },
+      { src: 'https://cdn.simpleicons.org/react', alt: 'React' },
+      { src: 'https://cdn.simpleicons.org/tailwindcss', alt: 'Tailwind CSS' },
+    ],
+    links: { live: 'https://claudiasimsdesign.com/' }
+  },
+  {
+    index: '05',
+    title: 'CHAT & CALL MICROSERVICE',
+    private: true,
+    previewImage: '/projects/chat-call-microservice.jpg',
+    previewAlt: 'Architecture visuelle du microservice Chat & Call VoIP WebSockets',
+    techs: [
+      { src: 'https://cdn.simpleicons.org/nestjs', alt: 'NestJS' },
+      { src: 'https://cdn.simpleicons.org/socketdotio', alt: 'WebSockets' },
+      { src: 'https://cdn.simpleicons.org/webrtc', alt: 'WebRTC' },
+      { src: 'https://cdn.simpleicons.org/redis', alt: 'Redis' },
+    ],
+  },
+  {
+    index: '06',
+    title: 'BIG DATA CENTER ACADEMY',
+    previewImage: '/projects/big-data-center-academy.png',
+    previewAlt: 'Aperçu plateforme Big Data Center Academy',
+    techs: [
+      { src: 'https://cdn.simpleicons.org/angular', alt: 'Angular' },
+      { src: 'https://cdn.simpleicons.org/nodedotjs', alt: 'Node.js' },
+      { src: 'https://cdn.simpleicons.org/postgresql', alt: 'PostgreSQL' },
+    ],
+    links: { live: 'https://groupe-bigdatacenter.com/academy' }
+  },
+  {
+    index: '07',
     title: 'ZEMO MOBILITY',
+    previewImage: '/projects/zemo-mobility.jpg',
+    previewAlt: 'Aperçu plateforme de mobilité urbaine ZEMO Mobility',
     techs: [
       { src: 'https://cdn.simpleicons.org/react', alt: 'React' },
       { src: 'https://cdn.simpleicons.org/nextdotjs', alt: 'Next.js' },
@@ -39,74 +118,17 @@ const PROJECTS_DATA: Project[] = [
     links: { github: 'https://github.com/Abba-art' }
   },
   {
-    index: '02',
-    title: 'N8N AI WORKFLOWS',
+    index: '08',
+    title: 'N8N AI & AUTOMATIONS',
+    previewImage: '/projects/n8n-ai-automations.jpg',
+    previewAlt: 'Aperçu workflows d’automatisation n8n et IA',
     techs: [
       { src: 'https://cdn.simpleicons.org/n8n', alt: 'n8n' },
       { src: 'https://cdn.simpleicons.org/openai', alt: 'OpenAI' },
+      { src: 'https://cdn.simpleicons.org/puppeteer', alt: 'Puppeteer' },
       { src: 'https://cdn.simpleicons.org/docker', alt: 'Docker' },
     ],
     links: { live: 'https://story-pulsep-lmgv9b5rg-abba-ibrahims-projects.vercel.app', github: 'https://github.com/Abba-art' }
-  },
-  {
-    index: '03',
-    title: 'ADC ACADEMIC',
-    techs: [
-      { src: 'https://cdn.simpleicons.org/angular', alt: 'Angular' },
-      { src: 'https://cdn.simpleicons.org/typescript', alt: 'TypeScript' },
-      { src: 'https://cdn.simpleicons.org/tailwindcss', alt: 'Tailwind' },
-    ],
-    links: { live: 'https://adc-back-a0nlecv44-abba-ibrahims-projects.vercel.app', github: 'https://github.com/Abba-art' }
-  },
-  {
-    index: '04',
-    title: 'FIN-AI TRACKER',
-    techs: [
-      { src: 'https://cdn.simpleicons.org/react', alt: 'React' },
-      { src: 'https://cdn.simpleicons.org/adonisjs', alt: 'AdonisJS' },
-      { src: 'https://cdn.simpleicons.org/prisma', alt: 'Prisma' },
-    ],
-    links: { github: 'https://github.com/Abba-art' }
-  },
-  {
-    index: '05',
-    title: 'AUTO-POSTER BOT',
-    techs: [
-      { src: 'https://cdn.simpleicons.org/nodedotjs', alt: 'Node.js' },
-      { src: 'https://cdn.simpleicons.org/puppeteer', alt: 'Puppeteer' },
-      { src: 'https://cdn.simpleicons.org/hono', alt: 'Hono' },
-    ],
-    links: { github: 'https://github.com/Abba-art' }
-  },
-  {
-    index: '06',
-    title: 'K8S CLUSTER',
-    techs: [
-      { src: 'https://cdn.simpleicons.org/kubernetes', alt: 'Kubernetes' },
-      { src: 'https://cdn.simpleicons.org/docker', alt: 'Docker' },
-      { src: 'https://cdn.simpleicons.org/redis', alt: 'Redis' },
-    ],
-    links: { github: 'https://github.com/Abba-art' }
-  },
-  {
-    index: '07',
-    title: 'E-COM CORE',
-    techs: [
-      { src: 'https://cdn.simpleicons.org/nestjs', alt: 'NestJS' },
-      { src: 'https://cdn.simpleicons.org/prisma', alt: 'Prisma' },
-      { src: 'https://cdn.simpleicons.org/postgresql', alt: 'PostgreSQL' },
-    ],
-    links: { github: 'https://github.com/Abba-art' }
-  },
-  {
-    index: '08',
-    title: 'INTERACTIVE ENGINE',
-    techs: [
-      { src: 'https://cdn.simpleicons.org/angular', alt: 'Angular' },
-      { src: 'https://cdn.simpleicons.org/css3', alt: 'CSS' },
-      { src: 'https://cdn.simpleicons.org/typescript', alt: 'TypeScript' },
-    ],
-    links: { github: 'https://github.com/Abba-art' }
   },
 ];
 
@@ -118,13 +140,14 @@ const PROJECTS_DATA: Project[] = [
   styleUrl: './projects-section.css',
 })
 export class ProjectsSectionComponent implements AfterViewInit, OnDestroy {
-  @ViewChild('scrollWrapper') scrollWrapper!: ElementRef;
-  @ViewChildren('projectCard') cards!: QueryList<ElementRef>;
+  @ViewChild('scrollWrapper') scrollWrapper!: ElementRef<HTMLElement>;
+  @ViewChildren('projectCard') cards!: QueryList<ElementRef<HTMLElement>>;
 
   private readonly themeService = inject(ThemeService);
 
   /** Données des projets */
   readonly projects = PROJECTS_DATA;
+  readonly totalProjectsLabel = String(PROJECTS_DATA.length).padStart(2, '0');
 
   /** Traductions réactives */
   readonly t = computed(() => TRANSLATIONS[this.themeService.lang()].projects);
@@ -136,13 +159,13 @@ export class ProjectsSectionComponent implements AfterViewInit, OnDestroy {
   isAnimatingOut = false;
 
   private isBrowser: boolean;
-  private scrollListener!: () => void;
-  private resizeListener!: () => void;
   private isMobile = false;
 
   private targetProgress = 0;
   private currentProgress = 0;
-  private rafId!: number;
+  private rafId: number | null = null;
+  private initTimeout: ReturnType<typeof setTimeout> | null = null;
+  private closeTimeout: ReturnType<typeof setTimeout> | null = null;
 
   /** Position mémorisée de la carte cliquée pour l'animation FLIP */
   selectedCardRect: DOMRect | null = null;
@@ -154,47 +177,66 @@ export class ProjectsSectionComponent implements AfterViewInit, OnDestroy {
     this.isBrowser = isPlatformBrowser(platformId);
   }
 
-  ngAfterViewInit() {
-    if (this.isBrowser) {
-      this.checkResponsive();
+  private readonly onResize = (): void => {
+    this.checkResponsive();
+    this.updateCardPositions();
+  };
 
-      this.ngZone.runOutsideAngular(() => {
-        this.resizeListener = () => this.checkResponsive();
-        window.addEventListener('resize', this.resizeListener);
+  private readonly onScroll = (): void => {
+    if (!this.scrollWrapper) return;
+    const rect = this.scrollWrapper.nativeElement.getBoundingClientRect();
+    const scrollable = Math.max(1, rect.height - window.innerHeight);
+    const p = -rect.top / scrollable;
+    this.targetProgress = Math.max(0, Math.min(1, p));
+    this.scheduleRender();
+  };
 
-        this.scrollListener = () => {
-          if (!this.scrollWrapper) return;
-          const rect = this.scrollWrapper.nativeElement.getBoundingClientRect();
-          const windowHeight = window.innerHeight;
-          const p = -rect.top / (rect.height - windowHeight);
-          this.targetProgress = Math.max(0, Math.min(1, p));
-        };
-        window.addEventListener('scroll', this.scrollListener, { passive: true });
+  private scheduleRender(): void {
+    if (this.rafId !== null) return;
+    this.rafId = requestAnimationFrame(this.renderLoop);
+  }
 
-        const renderLoop = () => {
-          this.currentProgress += (this.targetProgress - this.currentProgress) * 0.08;
+  private readonly renderLoop = (): void => {
+    const diff = this.targetProgress - this.currentProgress;
+    this.currentProgress += diff * 0.1;
 
-          if (this.cards && this.selectedIndex() === null) {
-            this.updateCardPositions();
-          }
-
-          this.rafId = requestAnimationFrame(renderLoop);
-        };
-
-        this.rafId = requestAnimationFrame(renderLoop);
-        setTimeout(this.scrollListener, 50);
-      });
+    if (Math.abs(diff) < 0.0005) {
+      this.currentProgress = this.targetProgress;
     }
+
+    if (this.cards && this.selectedIndex() === null) {
+      this.updateCardPositions();
+    }
+
+    if (Math.abs(this.targetProgress - this.currentProgress) > 0.0005) {
+      this.rafId = requestAnimationFrame(this.renderLoop);
+    } else {
+      this.rafId = null;
+    }
+  };
+
+  ngAfterViewInit(): void {
+    if (!this.isBrowser) return;
+
+    this.checkResponsive();
+    this.updateCardPositions();
+
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('resize', this.onResize, { passive: true });
+      window.addEventListener('scroll', this.onScroll, { passive: true });
+      this.initTimeout = setTimeout(this.onScroll, 50);
+    });
   }
 
   /** Met à jour les positions des cartes selon le progrès de scroll */
   private updateCardPositions(): void {
+    if (!this.cards) return;
     const cardElements = this.cards.toArray();
-    const totalCards = cardElements.length;
+    const totalCards = Math.max(1, cardElements.length);
 
     cardElements.forEach((cardRef, index) => {
       const card = cardRef.nativeElement;
-      const innerText = card.querySelector('.project-info');
+      const innerText = card.querySelector('.project-info') as HTMLElement | null;
 
       const startProgress = index * (0.7 / totalCards);
       const endProgress = startProgress + 0.3;
@@ -231,13 +273,17 @@ export class ProjectsSectionComponent implements AfterViewInit, OnDestroy {
   openProject(index: number, event: MouseEvent): void {
     if (!this.isBrowser) return;
 
-    // Mémorise la position de la carte cliquée
     const cardEl = (event.currentTarget as HTMLElement).closest('.project-card');
     if (cardEl) {
       this.selectedCardRect = cardEl.getBoundingClientRect();
     }
 
     this.ngZone.run(() => {
+      if (this.closeTimeout !== null) {
+        clearTimeout(this.closeTimeout);
+        this.closeTimeout = null;
+      }
+      this.isAnimatingOut = false;
       this.selectedIndex.set(index);
     });
   }
@@ -246,6 +292,11 @@ export class ProjectsSectionComponent implements AfterViewInit, OnDestroy {
   openProjectByKey(index: number): void {
     if (!this.isBrowser) return;
     this.ngZone.run(() => {
+      if (this.closeTimeout !== null) {
+        clearTimeout(this.closeTimeout);
+        this.closeTimeout = null;
+      }
+      this.isAnimatingOut = false;
       this.selectedIndex.set(index);
     });
   }
@@ -253,14 +304,16 @@ export class ProjectsSectionComponent implements AfterViewInit, OnDestroy {
   /** Ferme le panel de détail */
   closeProject(event?: MouseEvent): void {
     if (event) event.stopPropagation();
+    if (this.isAnimatingOut || this.selectedIndex() === null) return;
+
     this.ngZone.run(() => {
       this.isAnimatingOut = true;
-      // Laisse l'animation CSS jouer avant de retirer du DOM
-      setTimeout(() => {
+      this.closeTimeout = setTimeout(() => {
         this.selectedIndex.set(null);
         this.isAnimatingOut = false;
         this.selectedCardRect = null;
-      }, 500);
+        this.closeTimeout = null;
+      }, 450);
     });
   }
 
@@ -276,10 +329,20 @@ export class ProjectsSectionComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    if (this.isBrowser) {
-      if (this.scrollListener) window.removeEventListener('scroll', this.scrollListener);
-      if (this.resizeListener) window.removeEventListener('resize', this.resizeListener);
-      if (this.rafId) cancelAnimationFrame(this.rafId);
+    if (!this.isBrowser) return;
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+    if (this.initTimeout !== null) {
+      clearTimeout(this.initTimeout);
+      this.initTimeout = null;
+    }
+    if (this.closeTimeout !== null) {
+      clearTimeout(this.closeTimeout);
+      this.closeTimeout = null;
     }
   }
 }

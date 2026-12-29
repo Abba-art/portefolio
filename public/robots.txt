@@ -11,4 +11,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://djibrila.vercel.app/sitemap.xml
+Sitemap: https://djibrila-ibrahim.com/sitemap.xml

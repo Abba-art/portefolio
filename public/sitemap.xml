@@ -1,8 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://djibrila-ibrahim.com/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://djibrila-ibrahim.com/certifications/hp-life-cybersecurity-awareness.jpg</image:loc>
+      <image:title>HP LIFE - Introduction de sensibilisation à la cybersécurité - Djibrila Ibrahim</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://djibrila-ibrahim.com/certifications/hp-life-agile-project-management.jpg</image:loc>
+      <image:title>HP LIFE - Gestion de projet Agile - Djibrila Ibrahim</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://djibrila-ibrahim.com/certifications/hp-life-strategic-planning-ai.jpg</image:loc>
+      <image:title>HP LIFE - Planification stratégique à l'ère de l'IA - Djibrila Ibrahim</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://djibrila-ibrahim.com/certifications/cert4.png</image:loc>
+      <image:title>freeCodeCamp - JavaScript Algorithms and Data Structures V8 - Djibrila Ibrahim</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://djibrila-ibrahim.com/certifications/cert3.png</image:loc>
+      <image:title>freeCodeCamp - Front-End Development Libraries V8 - Djibrila Ibrahim</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://djibrila-ibrahim.com/certifications/cert2.png</image:loc>
+      <image:title>freeCodeCamp - Data Visualization V8 - Djibrila Ibrahim</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://djibrila-ibrahim.com/certifications/cert1.png</image:loc>
+      <image:title>freeCodeCamp - Legacy Responsive Web Design V8 - Djibrila Ibrahim</image:title>
+    </image:image>
   </url>
 </urlset>
